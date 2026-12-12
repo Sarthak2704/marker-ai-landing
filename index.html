@@ -1,1176 +1,1197 @@
 <!DOCTYPE html>
+<!-- impeccable-disable icon-tile-stack: the role cards follow the pinned Aeonex card pattern (framed icon tile above the title) -->
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marker.ai — AI Evaluation Platform for Schools · by Yolearn.ai</title>
-<meta name="description" content="Marker.ai by Yolearn.ai — every answer sheet checked by AI, every mark approved by your teacher. Scan handwritten copies, apply your marking scheme, hand each student a red-pen copy. ₹250 per student per year." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --green:#0F3B30;        /* deep forest */
-    --green-2:#14453A;
-    --green-3:#1E5546;
-    --green-soft:#D7E7DF;
-    --green-pill:#C5DDD4;
-    --cream:#FBF8F2;
-    --cream-2:#F5F0E6;
-    --amber:#E89B2C;
-    --amber-2:#F5AD3F;
-    --amber-soft:#FDF0DA;
-    --red:#D64545;
-    --red-pen:#C23B3B;
-    --ink:#0E1816;
-    --muted:#5e6b66;
-    --line:#E4DED1;
-    --line-2:#EFEADF;
-    --shadow-sm:0 2px 8px -2px rgba(15,59,48,.08);
-    --shadow:0 20px 50px -24px rgba(15,59,48,.3), 0 6px 14px -8px rgba(15,59,48,.12);
-    --shadow-lg:0 40px 80px -30px rgba(15,59,48,.35);
-    --radius:16px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none}
-  .container{max-width:1200px;margin:0 auto;padding:0 24px}
-
-  /* ------------------ NAV ------------------ */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(251,248,242,.88);
-    backdrop-filter:saturate(1.3) blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .wordmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--green)}
-  .wordmark .peace{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:36px;height:36px;border-radius:10px;
-    background:linear-gradient(135deg,var(--green) 0%,var(--green-3) 100%);
-    color:#fff;
-  }
-  .wordmark .peace svg{width:18px;height:18px}
-  .wordmark .ai{color:var(--amber);font-weight:900}
-  .wordmark small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.04em;line-height:1;margin-top:2px}
-  .nav-links{display:flex;gap:30px;align-items:center}
-  .nav-links a{color:#243b35;font-size:14.5px;font-weight:500;transition:color .15s}
-  .nav-links a:hover{color:var(--green)}
-  .nav-cta{display:flex;gap:10px;align-items:center}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;
-    border:1px solid transparent;cursor:pointer;transition:all .18s ease;
-    white-space:nowrap;letter-spacing:-.005em;
-  }
-  .btn svg{width:16px;height:16px}
-  .btn-green{background:var(--green);color:#fff}
-  .btn-green:hover{background:var(--green-2);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-  .btn-amber{background:var(--amber);color:#1a1310}
-  .btn-amber:hover{background:var(--amber-2);transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(232,155,44,.5)}
-  .btn-ghost{background:transparent;color:var(--green);border:1px solid var(--green-soft)}
-  .btn-ghost:hover{background:var(--green-soft)}
-  .btn-outline-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
-  .btn-outline-light:hover{background:rgba(255,255,255,.1)}
-  @media (max-width:860px){.nav-links{display:none}.wordmark small{display:none}}
-
-  /* ------------------ HERO ------------------ */
-  .hero{
-    background:var(--green);
-    color:#fff;
-    padding:72px 0 120px;
-    position:relative;overflow:hidden;
-    border-radius:0 0 40px 40px;
-  }
-  .hero:before{
-    content:"";position:absolute;right:-200px;top:-200px;
-    width:700px;height:700px;border-radius:50%;
-    background:radial-gradient(circle,rgba(30,85,70,.5) 0%,transparent 70%);
-  }
-  .hero:after{
-    content:"";position:absolute;left:-150px;bottom:-250px;
-    width:500px;height:500px;border-radius:50%;
-    background:radial-gradient(circle,rgba(232,155,44,.08) 0%,transparent 70%);
-  }
-  .hero .container{position:relative;z-index:2}
-  .hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;flex-wrap:wrap;gap:14px}
-  .hero-eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    color:var(--amber);font-size:12.5px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.18em;
-  }
-  .hero-eyebrow:before{content:"";width:28px;height:1px;background:var(--amber)}
-  .hero-tag{
-    color:var(--amber);font-size:12.5px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.18em;
-    border:1px solid rgba(232,155,44,.35);
-    padding:6px 14px;border-radius:999px;
-  }
-  .hero-grid{display:grid;grid-template-columns:1.1fr .95fr;gap:60px;align-items:center}
-  @media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:50px}}
-  .wordmark-hero{
-    font-size:clamp(68px,10vw,120px);line-height:.95;letter-spacing:-.04em;font-weight:800;
-    margin:0 0 6px;
-  }
-  .wordmark-hero .ai{color:var(--amber);font-weight:900}
-  .by{color:rgba(255,255,255,.6);font-size:15px;margin:0 0 32px;font-weight:500}
-  h1{
-    font-size:clamp(34px,4.3vw,52px);
-    line-height:1.08;letter-spacing:-.025em;
-    margin:0 0 20px;font-weight:700;color:#fff;
-  }
-  h1 em{font-style:normal;color:var(--amber)}
-  .lede{font-size:17.5px;color:rgba(255,255,255,.78);max-width:520px;margin-bottom:34px;line-height:1.6}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-
-  /* answer sheet mock */
-  .sheet-wrap{position:relative;padding:20px}
-  .sheet-ai-badge{
-    position:absolute;top:-6px;right:20px;z-index:3;
-    background:var(--green-3);color:#fff;
-    border:1px solid rgba(255,255,255,.15);
-    padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;
-    display:inline-flex;align-items:center;gap:6px;
-    box-shadow:var(--shadow-sm);
-  }
-  .sheet-ai-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 var(--amber);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,155,44,.6)}70%{box-shadow:0 0 0 10px rgba(232,155,44,0)}100%{box-shadow:0 0 0 0 rgba(232,155,44,0)}}
-
-  .sheet{
-    background:#fff;color:var(--ink);
-    border-radius:18px;
-    padding:28px 26px;
-    box-shadow:var(--shadow-lg);
-    position:relative;
-    transform:rotate(-1.5deg);
-  }
-  .sheet .page-ghost{
-    position:absolute;inset:14px 14px -6px 14px;
-    background:#fff;border-radius:16px;z-index:-1;
-    transform:rotate(3deg);box-shadow:0 10px 30px -10px rgba(0,0,0,.2);
-  }
-  .sheet-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed #e8e4d8}
-  .sheet-row:last-child{border:none}
-  .line-stack{flex:1;display:flex;flex-direction:column;gap:6px}
-  .line{height:7px;background:#e8e4d8;border-radius:3px;width:85%}
-  .line.short{width:60%}
-  .line.med{width:72%}
-  .line.long{width:92%}
-  .mark-tick{color:var(--red-pen);font-family:'Instrument Serif',serif;font-size:28px;transform:rotate(-14deg);line-height:1}
-  .mark-badge{
-    color:var(--red-pen);
-    border:1.5px solid var(--red-pen);
-    border-radius:999px;
-    padding:3px 10px;font-weight:700;font-size:13px;
-    font-family:'Inter',sans-serif;min-width:42px;text-align:center;
-  }
-  .score-stamp{
-    position:absolute;bottom:-20px;right:-22px;
-    width:100px;height:100px;border-radius:50%;
-    background:#fff;
-    display:grid;place-items:center;
-    box-shadow:0 10px 30px -8px rgba(0,0,0,.25);
-    border:4px solid var(--amber);
-    transform:rotate(6deg);
-  }
-  .score-stamp b{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
-  .score-stamp i{font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
-  .teacher-approved{
-    position:absolute;top:70%;left:-12px;
-    background:var(--green-3);color:#fff;
-    padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;
-    display:inline-flex;align-items:center;gap:6px;
-    box-shadow:var(--shadow);
-  }
-
-  /* price strip under hero */
-  .price-strip{
-    margin-top:-60px;position:relative;z-index:5;
-  }
-  .price-strip-inner{
-    display:grid;grid-template-columns:1.3fr 1fr 1fr;
-    background:#fff;border-radius:20px;
-    box-shadow:var(--shadow);overflow:hidden;
-    border:1px solid var(--line);
-  }
-  @media (max-width:820px){.price-strip-inner{grid-template-columns:1fr}}
-  .price-main{
-    background:var(--amber);
-    padding:26px 30px;display:flex;align-items:center;gap:20px;
-  }
-  .price-main .num{
-    font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);
-  }
-  .price-main .num i{font-style:normal;font-size:30px;vertical-align:top;margin-right:2px}
-  .price-main .sub{font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.3}
-  .price-cell{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
-  .price-cell b{font-size:16px;letter-spacing:-.01em;margin-bottom:4px}
-  .price-cell span{font-size:13.5px;color:var(--muted)}
-
-  /* ------------------ SECTION BASE ------------------ */
-  section{padding:90px 0}
-  .section-head{max-width:760px;margin:0 auto 60px}
-  .section-head.center{text-align:center}
-  .kicker{
-    display:inline-block;color:var(--green);font-size:12.5px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px;
-  }
-  h2{
-    font-size:clamp(34px,4.2vw,52px);
-    letter-spacing:-.025em;line-height:1.05;margin:0 0 16px;font-weight:700;color:var(--ink);
-  }
-  h2 em{font-style:normal;color:var(--amber)}
-  h2 .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--green-3)}
-  .section-head p{color:var(--muted);font-size:17.5px;margin:0;line-height:1.55}
-
-  /* ------------------ WHY CARDS (8-grid) ------------------ */
-  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media (max-width:980px){.why-grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.why-grid{grid-template-columns:1fr}}
-  .why{
-    background:#fff;border:1px solid var(--line);border-radius:18px;
-    padding:28px 24px;transition:transform .2s,box-shadow .2s;
-    display:flex;flex-direction:column;gap:14px;
-  }
-  .why:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-  .why.highlight{background:var(--amber-soft);border-color:#F3DDB2}
-  .why-icon{
-    width:44px;height:44px;border-radius:12px;
-    background:var(--green-pill);color:var(--green);
-    display:grid;place-items:center;
-  }
-  .why.highlight .why-icon{background:var(--amber);color:#1a1310}
-  .why-icon svg{width:22px;height:22px}
-  .why h3{margin:0;font-size:17px;letter-spacing:-.015em;font-weight:700}
-  .why p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
-
-  /* feature pills row */
-  .pills-row{
-    margin-top:34px;
-    background:var(--green-soft);border-radius:18px;
-    padding:22px 28px;
-    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-  }
-  @media (max-width:860px){.pills-row{grid-template-columns:1fr 1fr}}
-  @media (max-width:520px){.pills-row{grid-template-columns:1fr}}
-  .pill{display:flex;gap:12px;align-items:flex-start}
-  .pill-check{
-    flex-shrink:0;width:28px;height:28px;border-radius:50%;
-    background:var(--green);color:#fff;
-    display:grid;place-items:center;margin-top:2px;
-  }
-  .pill-check svg{width:14px;height:14px}
-  .pill b{display:block;font-size:14.5px;letter-spacing:-.01em}
-  .pill span{font-size:13px;color:var(--muted);line-height:1.5}
-
-  /* ------------------ HOW IT WORKS ------------------ */
-  .how-bg{background:var(--cream-2);border-radius:40px;padding:80px 0;margin:0 24px}
-  .how-bg .container{padding:0 24px}
-  .steps-row{
-    display:grid;grid-template-columns:repeat(5,1fr);gap:28px;position:relative;
-  }
-  @media (max-width:980px){.steps-row{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.steps-row{grid-template-columns:1fr}}
-  .steps-row:before{
-    content:"";position:absolute;top:28px;left:5%;right:5%;height:2px;
-    background:repeating-linear-gradient(to right,var(--green-soft) 0 8px,transparent 8px 14px);
-    z-index:0;
-  }
-  @media (max-width:980px){.steps-row:before{display:none}}
-  @media (max-width:720px){.sp-body[style*="grid-template-columns"]{grid-template-columns:1fr !important}}
-  .step{position:relative;z-index:1;text-align:center}
-  .step-circle{
-    width:58px;height:58px;border-radius:50%;
-    background:var(--green);color:#fff;
-    display:grid;place-items:center;
-    margin:0 auto 20px;font-weight:700;font-size:20px;
-    box-shadow:0 10px 24px -8px rgba(15,59,48,.4);
-    border:4px solid var(--cream-2);
-  }
-  .step:last-child .step-circle{background:var(--amber);color:var(--ink)}
-  .step h4{margin:0 0 6px;font-size:16.5px;letter-spacing:-.015em}
-  .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-
-  /* app preview mock */
-  .app-mock{
-    margin-top:60px;background:#fff;border:1px solid var(--line);
-    border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);
-  }
-  .app-mock-head{
-    padding:14px 20px;background:#F9F6EE;border-bottom:1px solid var(--line);
-    display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);
-  }
-  .app-mock-head .dots{display:flex;gap:6px}
-  .app-mock-head .dots span{width:11px;height:11px;border-radius:50%;background:#dcd6c8}
-  .app-mock-head .dots span:first-child{background:#F0A3A3}
-  .app-mock-head .dots span:nth-child(2){background:#F5CB83}
-  .app-mock-head .dots span:nth-child(3){background:#A5D5A5}
-  .app-mock-body{display:grid;grid-template-columns:1.1fr .9fr;gap:0}
-  @media (max-width:860px){.app-mock-body{grid-template-columns:1fr}}
-  .app-left{padding:26px;border-right:1px solid var(--line);background:#FBF8F2}
-  .app-tabs{display:flex;gap:8px;margin-bottom:18px}
-  .tab{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff}
-  .tab.active{background:var(--green);color:#fff;border-color:var(--green)}
-  .notebook{
-    background:#FFFCF4;border:1px solid var(--line);border-radius:12px;
-    padding:20px;font-family:'Instrument Serif',serif;color:#2a2a2a;
-    line-height:1.9;font-size:16.5px;position:relative;min-height:260px;
-    background-image:repeating-linear-gradient(transparent 0 28px, #efe9d8 28px 29px);
-  }
-  .notebook .student-info{font-size:13px;color:#555;margin-bottom:10px;font-family:'Inter',sans-serif;line-height:1.7}
-  .notebook .ans-line{display:flex;align-items:center;gap:10px}
-  .notebook .ans-line .red{color:var(--red-pen);font-family:'Instrument Serif',serif}
-  .notebook .circled{border:2px solid var(--red-pen);color:var(--red-pen);border-radius:50%;padding:1px 8px;font-weight:700;font-size:13px;font-family:'Inter',sans-serif}
-  .app-right{padding:26px}
-  .app-right .student-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}
-  .app-right .student-head h5{margin:0 0 2px;font-size:17px;letter-spacing:-.01em}
-  .app-right .student-head small{color:var(--muted);font-size:13px}
-  .score-ring{
-    width:68px;height:68px;border-radius:50%;flex-shrink:0;
-    background:conic-gradient(var(--amber) 0 82%,#f2ead8 82% 100%);
-    display:grid;place-items:center;position:relative;
-  }
-  .score-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
-  .score-ring b{position:relative;font-size:17px;font-weight:800;letter-spacing:-.02em}
-  .status-row{display:flex;gap:8px;margin-bottom:20px}
-  .status{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
-  .status.gray{background:#F0ECE1;color:#5c5241}
-  .status.amber{background:var(--amber-soft);color:#8a5a0d}
-  .status.gray .dot{width:7px;height:7px;border-radius:50%;background:#9b8a61}
-  .status.amber .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
-  .q-row{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
-  .q-row .q-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .q-row .q-head b{font-size:13.5px}
-  .q-row .q-head span{color:var(--muted);font-size:12px}
-  .q-row p{margin:4px 0 8px;font-size:13.5px;color:#353535;line-height:1.5}
-  .q-row .q-foot{display:flex;gap:8px;align-items:center}
-  .conf{display:inline-flex;align-items:center;gap:6px;background:var(--green-pill);color:var(--green);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
-  .conf .d{width:6px;height:6px;border-radius:50%;background:var(--green)}
-  .sure{font-size:12px;color:var(--muted)}
-  .sub-tabs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:14px;font-size:13px}
-  .sub-tabs span{padding-bottom:10px;color:var(--muted);cursor:pointer}
-  .sub-tabs span.active{color:var(--ink);border-bottom:2px solid var(--green);font-weight:600}
-
-  /* ---- Interactive Stepper ---- */
-  .stepper{margin-top:0}
-  .stepper-nav{display:flex;align-items:flex-start;gap:0;margin-bottom:28px}
-  @media(max-width:980px){.stepper-nav{flex-wrap:wrap;gap:8px}.stepper-line{display:none}}
-  .stepper-btn{
-    flex:1;display:flex;align-items:center;gap:12px;
-    background:none;border:none;cursor:pointer;padding:16px 14px;
-    border-radius:14px;transition:all .25s ease;text-align:left;
-    position:relative;
-  }
-  .stepper-btn:hover{background:rgba(15,59,48,.04)}
-  .stepper-btn.active{background:#fff;box-shadow:var(--shadow-sm)}
-  .stepper-btn.done{opacity:.7}
-  .sn{
-    flex-shrink:0;width:48px;height:48px;border-radius:50%;
-    background:var(--line);color:var(--muted);
-    display:grid;place-items:center;font-weight:700;font-size:18px;
-    transition:all .3s ease;
-  }
-  .stepper-btn.active .sn{background:var(--green);color:#fff;box-shadow:0 8px 20px -6px rgba(15,59,48,.4)}
-  .stepper-btn.done .sn{background:var(--green-pill);color:var(--green)}
-  .stepper-btn:last-of-type.active .sn{background:var(--amber);color:var(--ink)}
-  .sl b{display:block;font-size:14px;letter-spacing:-.01em;color:var(--ink)}
-  .sl small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
-  .stepper-line{flex:0 0 24px;height:3px;background:var(--line);border-radius:2px;margin-top:38px;overflow:hidden;position:relative}
-  .stepper-fill{height:100%;width:0;background:var(--green);border-radius:2px;transition:width .6s ease}
-  .stepper-fill.filled{width:100%}
-
-  .stepper-panels{position:relative;min-height:400px}
-  .stepper-panel{display:none;animation:panelIn .4s ease}
-  .stepper-panel.active{display:block}
-  @keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-  .sp-mock{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-  .sp-mock-head{padding:14px 20px;background:#F9F6EE;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
-  .sp-body{padding:28px}
-  .sp-label{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
-  .sp-upload-zone{border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:14px;position:relative}
-  .sp-upload-zone small{color:var(--green);font-weight:600;font-size:13px}
-  .sp-uploaded{display:inline-flex;align-items:center;gap:4px;background:var(--green-pill);color:var(--green);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;margin-top:6px}
-  .sp-select{background:#F9F6EE;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--ink)}
-  .sp-scheme{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .sp-scheme-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line-2);font-size:14px}
-  .sp-scheme-row:last-child{border:none}
-  .sp-qn{flex-shrink:0;background:var(--green-pill);color:var(--green);padding:3px 9px;border-radius:6px;font-weight:700;font-size:12px}
-  .sp-marks{flex-shrink:0;background:var(--amber-soft);color:#8a5a0d;padding:3px 10px;border-radius:6px;font-weight:700;font-size:12px;margin-left:auto}
-  .sp-hint{margin-top:12px;font-size:13px;color:var(--muted);font-style:italic}
-
-  .sp-green-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-pill);color:var(--green);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600;margin:0 4px}
-  .qr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:720px){.qr-grid{grid-template-columns:1fr 1fr}}
-  .qr-card{background:#F9F6EE;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;transition:transform .15s}
-  .qr-card:hover{transform:scale(1.02)}
-  .qr-box{width:52px;height:52px;border-radius:8px;background:repeating-conic-gradient(var(--green) 0% 25%, #fff 0% 50%) 50%/10px 10px;flex-shrink:0}
-  .qr-info{display:flex;flex-direction:column;gap:2px}
-  .qr-info b{font-size:14px}
-  .qr-info small{color:var(--muted);font-size:12px}
-  .sp-btn-mock{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;cursor:default}
-
-  .upload-area{border:2px dashed var(--line);border-radius:16px;padding:36px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:20px}
-  .upload-list{display:flex;flex-direction:column;gap:8px}
-  .upload-row{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#F9F6EE;border-radius:10px;font-size:14px;position:relative;overflow:hidden}
-  .upload-name{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .upload-size{color:var(--muted);font-size:12.5px;flex-shrink:0}
-  .upload-st{flex-shrink:0;font-size:12.5px;font-weight:600}
-  .upload-st.g{color:var(--green)}
-  .upload-st.a{color:var(--amber)}
-  .upload-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--line)}
-  .upload-bar-fill{height:100%;background:var(--amber);border-radius:0 2px 2px 0;animation:barGrow 2s ease infinite alternate}
-  @keyframes barGrow{from{width:40%}to{width:85%}}
-  .upload-summary{display:flex;justify-content:space-around;padding:16px;background:var(--green-soft);border-radius:12px;margin-top:16px;font-size:14px}
-
-  .ai-header{display:flex;align-items:center;gap:24px;margin-bottom:24px}
-  .ai-ring{position:relative;flex-shrink:0}
-  .ai-pct{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--amber)}
-  .ai-feed{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
-  .ai-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;font-size:14px;background:#F9F6EE}
-  .ai-row.active{background:var(--amber-soft)}
-  .ai-row.queued{opacity:.5}
-  .ai-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--line)}
-  .ai-dot.done{background:var(--green)}
-  .ai-dot.working{background:var(--amber);animation:pulse 1.5s infinite}
-  .ai-dot.q{background:var(--line)}
-  .ai-row b{margin-left:auto;font-weight:700;color:var(--green)}
-  .ai-t{flex-shrink:0;font-size:12px;color:var(--muted);width:50px;text-align:right}
-  .ai-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;padding:16px;background:var(--green);border-radius:14px;color:#fff}
-  .ai-stats b{display:block;font-size:24px;font-weight:800;color:var(--amber)}
-  .ai-stats span{font-size:12px;opacity:.8}
-
-  .sp-action-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;cursor:default;box-shadow:0 10px 24px -8px rgba(15,59,48,.5)}
-
-  .stepper-play{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--green-pill);color:var(--green);
-    border:none;padding:8px 16px;border-radius:999px;
-    font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;
-  }
-  .stepper-play:hover{background:var(--green-soft)}
-
-  /* Scroll-driven stepper */
-  .how-scroll-section{padding:40px 0 90px}
-  .how-scroll-track{position:relative}
-  .scroll-progress,.scroll-hint{display:none}
-  @media (min-width:981px) and (min-height:740px){
-    .how-scroll-section{padding:0}
-    .how-scroll-track{height:350vh}
-    .how-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-    .how-sticky .how-bg{width:100%;border-radius:0;margin:0;padding:84px 0 20px}
-    .how-sticky .section-head{margin-bottom:18px !important}
-    .how-sticky .section-head h2{font-size:clamp(28px,3vw,38px);margin-bottom:6px}
-    .how-sticky .section-head p{display:none}
-    .how-sticky .stepper-nav{margin-bottom:16px}
-    .how-sticky .stepper-btn{padding:8px 10px}
-    .how-sticky .stepper-line{margin-top:30px}
-    .how-sticky .stepper-panels{min-height:0}
-    .how-sticky .how-bg{padding:72px 0 0}
-    .how-sticky .sp-mock-head{padding:9px 18px}
-    .how-sticky .ai-stats{padding:10px}
-    .how-sticky .ai-row{padding:7px 12px}
-    .how-sticky .upload-row{padding:8px 14px}
-    .how-sticky .upload-summary{margin-top:10px;padding:10px}
-    .how-sticky .scroll-hint{display:none}
-    .how-sticky .sp-body{padding:18px 22px}
-    .how-sticky .app-left,.how-sticky .app-right{padding:16px 20px}
-    .how-sticky .notebook{min-height:170px;line-height:1.7}
-    .how-sticky .q-row{padding:10px 12px;margin-bottom:8px}
-    .how-sticky .status-row{margin-bottom:12px}
-    .how-sticky .upload-area{padding:20px;margin-bottom:12px}
-    .how-sticky .qr-card{padding:10px 14px}
-    .how-sticky .ai-header{margin-bottom:14px}
-    .how-sticky .ai-feed{margin-bottom:12px}
-    .how-sticky .sp-upload-zone{padding:16px}
-    .scroll-hint{margin-top:10px !important}
-    .scroll-progress{display:block}
-    .scroll-hint{display:flex}
-  }
-
-  .scroll-progress{height:4px;background:var(--line);border-radius:4px;margin-bottom:16px;overflow:hidden}
-  .scroll-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--amber));border-radius:4px;transition:width .15s ease}
-
-  .scroll-hint{
-    text-align:center;margin-top:16px;display:flex;gap:8px;justify-content:center;align-items:center;
-    color:var(--muted);font-size:13px;animation:bobDown 2s ease infinite;
-  }
-  .scroll-hint.hidden{opacity:0;pointer-events:none;transition:opacity .3s}
-  @keyframes bobDown{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-
-  /* ------------------ FOR SCHOOLS (mid dark section) ------------------ */
-  .roles{background:var(--green);color:#fff;border-radius:32px;padding:80px 60px;position:relative;overflow:hidden}
-  .roles:before{content:"";position:absolute;right:-180px;bottom:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,155,44,.08) 0%,transparent 70%)}
-  .roles .section-head{text-align:center}
-  .roles h2,.roles .kicker{color:#fff}
-  .roles .kicker{color:var(--amber)}
-  .roles .section-head p{color:rgba(255,255,255,.75)}
-  .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:1}
-  @media (max-width:860px){.role-grid{grid-template-columns:1fr}.roles{padding:60px 24px}}
-  .role{
-    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
-    border-radius:18px;padding:30px;transition:all .2s;
-  }
-  .role:hover{background:rgba(255,255,255,.07);transform:translateY(-3px)}
-  .role-ico{
-    width:46px;height:46px;border-radius:12px;
-    background:var(--amber);color:var(--ink);
-    display:grid;place-items:center;margin-bottom:18px;
-  }
-  .role-ico svg{width:22px;height:22px}
-  .role h3{margin:0 0 8px;font-size:19px;letter-spacing:-.015em}
-  .role p{margin:0;color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.55}
-  .role ul{margin:14px 0 0;padding:0;list-style:none}
-  .role ul li{padding:6px 0;color:rgba(255,255,255,.82);font-size:14px;display:flex;gap:8px;align-items:flex-start}
-  .role ul li:before{content:"→";color:var(--amber);font-weight:700}
-
-  /* ------------------ PRICING + COMPARISON ------------------ */
-  .pricing-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:stretch}
-  @media (max-width:980px){.pricing-grid{grid-template-columns:1fr}}
-  .plan{
-    background:var(--green);color:#fff;border-radius:24px;padding:40px;
-    position:relative;overflow:hidden;box-shadow:var(--shadow-lg);
-  }
-  .plan:before{content:"";position:absolute;right:-100px;top:-100px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(232,155,44,.12) 0%,transparent 70%)}
-  .plan .pk{color:var(--amber);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px}
-  .plan .price{display:flex;align-items:baseline;gap:4px;margin-bottom:6px}
-  .plan .price i{font-style:normal;font-size:34px;font-weight:600;color:var(--amber)}
-  .plan .price b{font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--amber)}
-  .plan .per{color:rgba(255,255,255,.75);margin:0 0 24px;font-size:15px}
-  .plan ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
-  .plan ul li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:rgba(255,255,255,.92)}
-  .plan ul li .k{color:var(--amber);font-weight:700;flex-shrink:0;width:18px}
-  .plan .foot{font-size:12.5px;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
-
-  .compare{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:var(--shadow-sm)}
-  .compare h3{margin:0 0 20px;font-size:22px;letter-spacing:-.02em}
-  table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
-  table.cmp th{text-align:left;padding:14px 10px 14px 0;font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--line)}
-  table.cmp th.c{text-align:center;color:var(--green);width:110px}
-  table.cmp th.c.gr{color:#b9b2a3}
-  table.cmp td{padding:14px 10px 14px 0;border-bottom:1px solid var(--line-2);color:#2e3b37}
-  table.cmp td.c{text-align:center}
-  table.cmp tr:last-child td{border:none}
-  .yes{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff}
-  .yes svg{width:14px;height:14px}
-  .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#F5EFEF;color:var(--red)}
-  .no svg{width:12px;height:12px}
-
-  /* ------------------ TESTIMONIALS ------------------ */
-  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  @media (max-width:860px){.quotes{grid-template-columns:1fr}}
-  .quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;position:relative}
-  .quote .mark{font-family:'Instrument Serif',serif;font-size:60px;line-height:.6;color:var(--amber);margin-bottom:10px;display:block}
-  .quote p{margin:0 0 20px;font-size:15.5px;color:#2e3b37;line-height:1.6}
-  .who{display:flex;gap:12px;align-items:center}
-  .avatar{width:40px;height:40px;border-radius:50%;background:var(--green-pill);display:grid;place-items:center;font-weight:700;color:var(--green);font-size:14px}
-  .who b{display:block;font-size:14px}
-  .who span{color:var(--muted);font-size:12.5px}
-
-  /* ------------------ FAQ ------------------ */
-  .faq{max-width:820px;margin:0 auto}
-  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 26px;margin-bottom:12px;transition:border-color .15s}
-  details[open]{border-color:var(--green-soft)}
-  details summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--ink)}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";font-size:26px;color:var(--green);transition:transform .2s;font-weight:300}
-  details[open] summary::after{content:"−"}
-  details p{color:var(--muted);margin:12px 0 0;font-size:14.5px;line-height:1.6}
-
-  /* ------------------ CTA BAND ------------------ */
-  .cta-band{background:var(--green);color:#fff;border-radius:32px;padding:70px 56px;text-align:center;position:relative;overflow:hidden}
-  .cta-band:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(232,155,44,.1),transparent 50%),radial-gradient(circle at 80% 70%,rgba(30,85,70,.5),transparent 50%)}
-  .cta-band > *{position:relative}
-  .cta-band h2{color:#fff;margin:0 0 14px}
-  .cta-band p{color:rgba(255,255,255,.78);max-width:620px;margin:0 auto 28px;font-size:17px}
-  .cta-band .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-  /* ------------------ FOOTER ------------------ */
-  footer{background:var(--green);color:rgba(255,255,255,.7);padding:70px 0 30px;margin-top:80px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
-  @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
-  .foot-grid h5{color:#fff;font-size:13.5px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 18px;font-weight:600}
-  .foot-grid a,.foot-grid li{display:block;padding:7px 0;font-size:14.5px;color:rgba(255,255,255,.65);transition:color .15s}
-  .foot-grid a:hover{color:#fff}
-  .foot-grid ul{list-style:none;margin:0;padding:0}
-  .foot-brand .wordmark{color:#fff}
-  .foot-brand p{margin:18px 0;font-size:14px;color:rgba(255,255,255,.7);max-width:280px;line-height:1.6}
-  .foot-bottom{padding-top:30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13.5px;color:rgba(255,255,255,.5)}
-</style>
+<meta name="description" content="Scan handwritten copies, check them against your marking scheme, and hand each student a red-pen copy with feedback — in a fraction of the time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230C1815'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (location.search.indexOf('static') !== -1) document.documentElement.classList.add('static');
+  else if (!reduce) document.documentElement.classList.add('js');
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
-<header class="nav">
-  <div class="container nav-inner">
-    <a class="wordmark" href="#">
-      <span class="peace">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-      </span>
-      <span>Marker<span class="ai">.ai</span><small>by Yolearn.ai</small></span>
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Marker.ai, by Yolearn.ai">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#00997A"/></svg>
+      <span class="brand-text"><span class="brand-name">Marker<span>.ai</span></span><span class="brand-by">by Yolearn.ai</span></span>
     </a>
-    <nav class="nav-links">
+
+    <nav class="nav-links" aria-label="Primary">
       <a href="#why">Why Marker.ai</a>
       <a href="#how">How it works</a>
       <a href="#roles">For schools</a>
+      <a href="#teachers">For Teachers</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="#cta">Book a demo</a>
-      <a class="btn btn-green" href="https://ramitchaurasia29.github.io/exam-eval-code/#/login" target="_blank" rel="noopener">
-        Login
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+
+    <div class="nav-actions">
+      <a class="link-quiet" href="/app/#/login">Login</a>
+      <a class="btn btn-dark" href="#demo">
+        <span class="btn-label">Book a demo</span>
+        <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
     </div>
+
+    <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="#why">Why Marker.ai</a>
+    <a href="#how">How it works</a>
+    <a href="#roles">For schools</a>
+    <a href="#teachers">For Teachers</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="/app/#/login">Login</a>
+    <a class="btn btn-dark" href="#demo"><span class="btn-label">Book a demo</span></a>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-top">
-      <span class="hero-eyebrow">Introducing</span>
-      <span class="hero-tag">AI Evaluation Platform for Schools</span>
-    </div>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-hills" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4dc"/><stop offset="1" stop-color="#a9cdbf"/></linearGradient>
+        <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4d3c6"/><stop offset="1" stop-color="#86b8a4"/></linearGradient>
+        <linearGradient id="hillC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dbaa8"/><stop offset="1" stop-color="#5f9d86"/></linearGradient>
+      </defs>
+      <path d="M0 300 C180 220 320 250 480 290 C640 330 760 200 960 210 C1140 220 1280 300 1440 250 L1440 640 L0 640Z" fill="url(#hillA)"/>
+      <path d="M0 390 C200 320 360 370 560 360 C760 350 900 280 1100 320 C1250 350 1360 340 1440 320 L1440 640 L0 640Z" fill="url(#hillB)"/>
+      <path d="M0 470 C220 420 420 470 640 450 C860 430 1040 400 1240 430 C1330 445 1390 440 1440 430 L1440 640 L0 640Z" fill="url(#hillC)"/>
+    </svg>
 
     <div class="hero-grid">
-      <div>
-        <div class="wordmark-hero">Marker<span class="ai">.ai</span></div>
-        <p class="by">by Yolearn.ai</p>
-        <h1>Every answer sheet checked by AI.<br>Every mark approved by your <em>teacher</em>.</h1>
-        <p class="lede">Scan handwritten copies, check them against your marking scheme, and hand each student a red-pen copy with feedback — in a fraction of the time.</p>
-        <div class="hero-cta">
-          <a class="btn btn-amber" href="https://ramitchaurasia29.github.io/exam-eval-code/#/login" target="_blank" rel="noopener">
-            Try the prototype
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-          <a class="btn btn-outline-light" href="#cta">Book a demo</a>
-        </div>
-      </div>
+    <div class="hero-copy">
+      <p class="chip">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 10.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Introducing AI Evaluation Platform for Schools &amp; Teachers
+      </p>
 
-      <div class="sheet-wrap">
-        <div class="sheet-ai-badge"><span class="pulse"></span> AI checking</div>
-        <div class="sheet">
-          <div class="page-ghost"></div>
-          <div class="sheet-row"><div class="line-stack"><div class="line long"></div><div class="line short"></div></div><span class="mark-tick">✓</span><span class="mark-badge">2/2</span></div>
-          <div class="sheet-row"><div class="line-stack"><div class="line med"></div><div class="line short"></div></div><span class="mark-tick">✓</span><span class="mark-badge">3/3</span></div>
-          <div class="sheet-row"><div class="line-stack"><div class="line long"></div><div class="line"></div></div><span class="mark-tick">✓</span><span class="mark-badge">2/3</span></div>
-          <div class="sheet-row"><div class="line-stack"><div class="line short"></div></div><span class="mark-tick">✓</span><span class="mark-badge">1/1</span></div>
-          <div class="sheet-row"><div class="line-stack"><div class="line long"></div><div class="line med"></div></div><span class="mark-tick">✓</span></div>
-          <div class="teacher-approved">✓ Teacher approved</div>
-          <div class="score-stamp"><div style="text-align:center"><b>20.5</b><i>/ 25</i></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      <h1 id="hero-title">
+        <span class="h1-a">Every answer sheet checked by AI.</span>
+        <span class="h1-b">Every mark approved by your <em>teacher</em>.</span>
+      </h1>
 
-<!-- ============ PRICE STRIP ============ -->
-<div class="container price-strip">
-  <div class="price-strip-inner">
-    <div class="price-main">
-      <div class="num"><i>₹</i>250</div>
-      <div class="sub">per student<br>per year</div>
-    </div>
-    <div class="price-cell">
-      <b>Unlimited copies</b>
-      <span>No per-page or per-copy fees</span>
-    </div>
-    <div class="price-cell">
-      <b>Teacher approved</b>
-      <span>Every mark reviewed before release</span>
-    </div>
-  </div>
-</div>
+      <p class="lede">Scan handwritten copies, check them against your marking scheme, and hand each student a red-pen copy with feedback — in a fraction of the time.</p>
 
-<!-- ============ WHY ============ -->
-<section id="why">
-  <div class="container">
-    <div class="section-head center">
-      <div class="kicker">Why schools choose Marker.ai</div>
-      <h2>Less time marking. <span class="serif">More time teaching.</span></h2>
-      <p>Eight reasons teachers switch to Marker.ai — and keep recommending it to the staff room next door.</p>
-    </div>
-
-    <div class="why-grid">
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>Teacher time saved</h3>
-        <p>AI does the first pass on every copy, so teachers review instead of marking from scratch.</p>
-      </div>
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14"/></svg></div>
-        <h3>Fair and consistent</h3>
-        <p>One marking scheme applied the same way to every copy, in every section.</p>
-      </div>
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <h3>Better feedback, faster</h3>
-        <p>Mark-by-mark reasons on the student's own sheet, back while the test is still fresh.</p>
-      </div>
-      <div class="why highlight">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
-        <h3>Teacher stays in control</h3>
-        <p>Nothing reaches a student until a teacher has reviewed and approved it.</p>
-      </div>
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-        <h3>Marks you can verify</h3>
-        <p>Each mark carries a confidence level, and unsure answers are flagged for a manual check.</p>
-      </div>
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <h3>Fits your curriculum</h3>
-        <p>Your board pattern, your marking scheme, and answers in Indian languages.</p>
-      </div>
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
-        <h3>Insight for school leaders</h3>
-        <p>Result distribution, subject performance and teacher turnaround in one dashboard.</p>
-      </div>
-      <div class="why">
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>Accountable by design</h3>
-        <p>Separate admin and teacher roles, with an audit log of every action.</p>
-      </div>
-    </div>
-
-    <!-- pills row -->
-    <div class="pills-row">
-      <div class="pill"><span class="pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Identifies the student</b><span>QR sheets match each scan to its student.</span></div></div>
-      <div class="pill"><span class="pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Red-pen copy back</b><span>The student's own sheet, annotated.</span></div></div>
-      <div class="pill"><span class="pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Marks maths working</b><span>Credit for method, not only the answer.</span></div></div>
-      <div class="pill"><span class="pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Indian languages</b><span>Grades answers in Indian languages.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section id="how" class="how-scroll-section">
-  <div class="how-scroll-track" id="howTrack">
-    <div class="how-sticky">
-      <div class="how-bg">
-        <div class="container">
-          <div class="section-head center" style="margin-bottom:40px">
-            <div class="kicker">How it works</div>
-            <h2>From answer sheet to approved result in <span class="serif">five steps</span>.</h2>
-            <p>No training required. If you can upload a PDF, you can use Marker.ai.</p>
-          </div>
-          <!-- scroll progress bar -->
-          <div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
-
-      <!-- Interactive stepper -->
-      <div class="stepper" id="stepper">
-        <div class="stepper-nav">
-          <button class="stepper-btn active" data-step="0" onclick="goStep(0)"><span class="sn">1</span><span class="sl"><b>Set up the paper</b><small>Add question paper &amp; scheme</small></span></button>
-          <div class="stepper-line"><div class="stepper-fill" id="fill-0"></div></div>
-          <button class="stepper-btn" data-step="1" onclick="goStep(1)"><span class="sn">2</span><span class="sl"><b>Print QR sheets</b><small>Tie each copy to a student</small></span></button>
-          <div class="stepper-line"><div class="stepper-fill" id="fill-1"></div></div>
-          <button class="stepper-btn" data-step="2" onclick="goStep(2)"><span class="sn">3</span><span class="sl"><b>Scan &amp; upload</b><small>Bulk upload answer sheets</small></span></button>
-          <div class="stepper-line"><div class="stepper-fill" id="fill-2"></div></div>
-          <button class="stepper-btn" data-step="3" onclick="goStep(3)"><span class="sn">4</span><span class="sl"><b>AI marks</b><small>Step-by-step against scheme</small></span></button>
-          <div class="stepper-line"><div class="stepper-fill" id="fill-3"></div></div>
-          <button class="stepper-btn" data-step="4" onclick="goStep(4)"><span class="sn">5</span><span class="sl"><b>Teacher reviews</b><small>Approve &amp; release</small></span></button>
-        </div>
-
-        <div class="stepper-panels">
-          <!-- 1 Set up -->
-          <div class="stepper-panel active" data-panel="0">
-            <div class="sp-mock"><div class="sp-mock-head"><div class="dots"><span></span><span></span><span></span></div><span>Marker.ai · Paper setup</span></div>
-              <div class="sp-body" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-                <div>
-                  <div class="sp-label">Question paper</div>
-                  <div class="sp-upload-zone"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#b0a893" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span>Drop PDF or browse</span><small>physics_midterm_2026.pdf</small><div class="sp-uploaded"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Uploaded</div></div>
-                  <div class="sp-label" style="margin-top:14px">Subject</div><div class="sp-select">Physics · Class X</div>
-                  <div class="sp-label" style="margin-top:14px">Total marks</div><div class="sp-select">50</div>
-                </div>
-                <div>
-                  <div class="sp-label">Marking scheme <span style="font-weight:400;color:var(--muted)">(AI drafted)</span></div>
-                  <div class="sp-scheme">
-                    <div class="sp-scheme-row"><span class="sp-qn">Q1</span><span>State Newton's second law</span><span class="sp-marks">2</span></div>
-                    <div class="sp-scheme-row"><span class="sp-qn">Q2</span><span>Define momentum</span><span class="sp-marks">3</span></div>
-                    <div class="sp-scheme-row"><span class="sp-qn">Q3</span><span>Unit of work</span><span class="sp-marks">1</span></div>
-                    <div class="sp-scheme-row"><span class="sp-qn">Q4</span><span>Explain inertia with example</span><span class="sp-marks">5</span></div>
-                    <div class="sp-scheme-row"><span class="sp-qn">Q5</span><span>Derive F = ma from scratch</span><span class="sp-marks">5</span></div>
-                  </div>
-                  <div class="sp-hint">AI drafted this from the paper. Edit any row before proceeding.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2 QR -->
-          <div class="stepper-panel" data-panel="1">
-            <div class="sp-mock"><div class="sp-mock-head"><div class="dots"><span></span><span></span><span></span></div><span>Marker.ai · QR cover sheets</span></div>
-              <div class="sp-body">
-                <div style="text-align:center;margin-bottom:20px"><span class="sp-green-badge">40 students</span> <span class="sp-green-badge">Class X-A</span> <span class="sp-green-badge">Physics mid-term</span></div>
-                <div class="qr-grid">
-                  <div class="qr-card"><div class="qr-box"></div><div class="qr-info"><b>Priya Sharma</b><small>Roll 01</small></div></div>
-                  <div class="qr-card"><div class="qr-box"></div><div class="qr-info"><b>Aarav Sharma</b><small>Roll 02</small></div></div>
-                  <div class="qr-card"><div class="qr-box"></div><div class="qr-info"><b>Meera Joshi</b><small>Roll 03</small></div></div>
-                  <div class="qr-card"><div class="qr-box"></div><div class="qr-info"><b>Rohit Patel</b><small>Roll 04</small></div></div>
-                  <div class="qr-card"><div class="qr-box"></div><div class="qr-info"><b>Ananya Reddy</b><small>Roll 05</small></div></div>
-                  <div class="qr-card"><div class="qr-box"></div><div class="qr-info"><b>Dev Kumar</b><small>Roll 06</small></div></div>
-                </div>
-                <div style="text-align:center;margin-top:18px"><span class="sp-btn-mock">↓ Download all 40 cover sheets (PDF)</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 Upload -->
-          <div class="stepper-panel" data-panel="2">
-            <div class="sp-mock"><div class="sp-mock-head"><div class="dots"><span></span><span></span><span></span></div><span>Marker.ai · Upload answer sheets</span></div>
-              <div class="sp-body">
-                <div class="upload-area"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Drop scanned PDFs here</b><span style="color:var(--muted);font-size:14px">or click to browse · up to 200 at once</span></div>
-                <div class="upload-list">
-                  <div class="upload-row done"><span class="upload-name">batch_1_roll_01-10.pdf</span><span class="upload-size">12.4 MB</span><span class="upload-st g">✓ 10 matched</span></div>
-                  <div class="upload-row done"><span class="upload-name">batch_2_roll_11-20.pdf</span><span class="upload-size">14.1 MB</span><span class="upload-st g">✓ 10 matched</span></div>
-                  <div class="upload-row"><span class="upload-name">batch_3_roll_21-30.pdf</span><span class="upload-size">13.8 MB</span><span class="upload-st a">Matching…</span><div class="upload-bar"><div class="upload-bar-fill" style="width:65%"></div></div></div>
-                  <div class="upload-row"><span class="upload-name">batch_4_roll_31-40.pdf</span><span class="upload-size">11.9 MB</span><span class="upload-st">Queued</span></div>
-                </div>
-                <div class="upload-summary"><span><b>20</b> of 40 matched</span><span>QR auto-matched</span><span style="color:var(--green);font-weight:600">0 issues</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 AI marks -->
-          <div class="stepper-panel" data-panel="3">
-            <div class="sp-mock"><div class="sp-mock-head"><div class="dots"><span></span><span></span><span></span></div><span>Marker.ai · AI marking in progress</span></div>
-              <div class="sp-body">
-                <div class="ai-header"><div class="ai-ring"><svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--amber)" stroke-width="6" stroke-dasharray="214" stroke-dashoffset="54" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg><span class="ai-pct">75%</span></div><div><b style="font-size:18px">30 of 40 copies marked</b><br><span style="color:var(--muted);font-size:14px">~2 minutes remaining</span></div></div>
-                <div class="ai-feed">
-                  <div class="ai-row"><span class="ai-dot done"></span><span>Priya Sharma</span><b>42/50</b><span class="ai-t">12s ago</span></div>
-                  <div class="ai-row"><span class="ai-dot done"></span><span>Aarav Sharma</span><b>38.5/50</b><span class="ai-t">18s ago</span></div>
-                  <div class="ai-row"><span class="ai-dot done"></span><span>Meera Joshi</span><b>45/50</b><span class="ai-t">26s ago</span></div>
-                  <div class="ai-row active"><span class="ai-dot working"></span><span>Rohit Patel — Q7…</span><b></b><span class="ai-t">now</span></div>
-                  <div class="ai-row queued"><span class="ai-dot q"></span><span>Ananya Reddy</span><b></b><span class="ai-t">queued</span></div>
-                </div>
-                <div class="ai-stats"><div><b>38.2</b><span>Avg</span></div><div><b>3</b><span>Flagged</span></div><div><b>8s</b><span>Per copy</span></div><div><b>97%</b><span>Confident</span></div></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5 Teacher review -->
-          <div class="stepper-panel" data-panel="4">
-            <div class="sp-mock"><div class="sp-mock-head"><div class="dots"><span></span><span></span><span></span></div><span>Marker.ai · Teacher review</span></div>
-              <div class="app-mock-body">
-                <div class="app-left">
-                  <div class="app-tabs"><span class="tab active">With red pen</span><span class="tab">Original</span></div>
-                  <div class="notebook">
-                    <div class="student-info">Name: <b>Aarav Sharma</b> · Grade: 6 · Roll No. 14<br>Subject: Science · Exam: Formative Assessment 1</div>
-                    <div class="ans-line"><b>Q1.</b> Scurvy <span class="red">✓</span> <span class="circled">1/1</span></div>
-                    <div class="ans-line"><b>Q2.</b> (b) <span class="red">✓</span> <span class="circled">1/1</span></div>
-                    <div class="ans-line" style="align-items:flex-start"><b>Q3.</b><div style="flex:1">Dietary fibre is the part of plant food which our body cannot digest… <span class="red">✓</span><div style="color:var(--red-pen);font-size:14px;font-style:italic;margin-top:4px">plant food which plant food that</div></div><span class="circled">2/2</span></div>
-                  </div>
-                </div>
-                <div class="app-right">
-                  <div class="student-head"><div><h5>Aarav Sharma</h5><small>3A · Roll 14 · SBS-6A-014</small></div><div class="score-ring"><b>20.5</b></div></div>
-                  <div class="status-row"><span class="status gray"><span class="dot"></span> Not reviewed</span><span class="status amber"><span class="dot"></span> 1 to check</span></div>
-                  <div class="sub-tabs"><span class="active">All questions 13</span><span>Needs a look 1</span></div>
-                  <div class="q-row"><div class="q-head"><b>1</b><span>1 out of 1</span></div><p>Which of the following is usually the first step of the scientific method?</p><div class="q-foot"><span class="conf"><span class="d"></span> Confident</span><span class="sure">100% sure</span></div></div>
-                  <div class="q-row"><div class="q-head"><b>2</b><span>1 out of 1</span></div><p>A balanced diet should include proteins, carbohydrates…</p><div class="q-foot"><span class="conf"><span class="d"></span> Confident</span><span class="sure">98% sure</span></div></div>
-                  <div style="text-align:center;margin-top:14px"><span class="sp-action-btn">✓ Approve &amp; release to student</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="scroll-hint" id="scrollHint">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-          <span>Scroll to explore each step</span>
-        </div>
-      </div>
-    </div>
-  </div><!-- /how-sticky -->
-  </div><!-- /how-scroll-track -->
-</section>
-
-<!-- ============ FOR SCHOOLS (role cards) ============ -->
-<section id="roles">
-  <div class="container">
-    <div class="roles">
-      <div class="section-head">
-        <div class="kicker">Built for every role</div>
-        <h2>A platform for the whole school.</h2>
-        <p>Teachers, principals and administrators — each gets the view they need, with the controls that match.</p>
-      </div>
-      <div class="role-grid">
-        <div class="role">
-          <div class="role-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-          <h3>For Teachers</h3>
-          <p>Mark a full class in minutes, not evenings.</p>
-          <ul>
-            <li>Red-pen copy beside every question</li>
-            <li>One-click approve or override</li>
-            <li>Comment bank for common feedback</li>
-            <li>Question-wise insights per student</li>
-          </ul>
-        </div>
-        <div class="role">
-          <div class="role-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
-          <h3>For Principals</h3>
-          <p>See how your school is really doing.</p>
-          <ul>
-            <li>Result distribution by class &amp; subject</li>
-            <li>Teacher turnaround &amp; load tracking</li>
-            <li>Weak-topic alerts across grades</li>
-            <li>Board-ready reports in one click</li>
-          </ul>
-        </div>
-        <div class="role">
-          <div class="role-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-          <h3>For Admins</h3>
-          <p>Deploy across grades without the chaos.</p>
-          <ul>
-            <li>Separate admin &amp; teacher roles</li>
-            <li>Audit log of every action</li>
-            <li>SSO &amp; school ERP integration</li>
-            <li>Bulk roster &amp; batch import</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PRICING + COMPARISON ============ -->
-<section id="pricing" style="padding-top:90px">
-  <div class="container">
-    <div class="section-head center">
-      <div class="kicker">One simple plan</div>
-      <h2>Straightforward pricing. No surprises.</h2>
-      <p>No per-page fees. No per-copy fees. One flat price per student, for the whole school year.</p>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="plan">
-        <div class="pk">One Simple Plan</div>
-        <div class="price"><i>₹</i><b>250</b></div>
-        <p class="per">per student · per year</p>
-        <ul>
-          <li><span class="k">✓</span> Any number of copies and tests</li>
-          <li><span class="k">✓</span> No per-page or per-copy fees</li>
-          <li><span class="k">✓</span> AI and on-screen teacher marking</li>
-          <li><span class="k">✓</span> Red-pen copies, reports, dashboard</li>
-          <li><span class="k">✓</span> Principal dashboard &amp; audit log</li>
-          <li><span class="k">✓</span> Indian-language answer grading</li>
-        </ul>
-        <div style="display:flex;gap:10px;margin-bottom:18px">
-          <a class="btn btn-amber" href="#cta" style="flex:1;justify-content:center">Book a demo</a>
-          <a class="btn btn-outline-light" href="https://ramitchaurasia29.github.io/exam-eval-code/#/login" target="_blank" rel="noopener" style="flex:1;justify-content:center">Try it</a>
-        </div>
-        <div class="foot">Volume discounts for networks of 10+ schools.</div>
-      </div>
-
-      <div class="compare">
-        <h3>Marker.ai vs other evaluation tools</h3>
-        <table class="cmp">
-          <thead>
-            <tr><th>Capability</th><th class="c">Marker.ai</th><th class="c gr">Others</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Simple pricing: one flat fee per student</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Identifies the student from the scan</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Returns an annotated red-pen copy</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Marks maths working step by step</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Grades Indian-language answers</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Textbook integration</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Evaluation &amp; rubric creator</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-            <tr><td>Principal dashboard</td><td class="c"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="c"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section style="padding-top:40px">
-  <div class="container">
-    <div class="section-head center">
-      <div class="kicker">What educators say</div>
-      <h2>Trusted by the staff room.</h2>
-      <p>From principals to Class X science teachers — Marker.ai fits into the way schools already work.</p>
-    </div>
-    <div class="quotes">
-      <div class="quote">
-        <span class="mark">"</span>
-        <p>Two hundred mid-term copies, checked and ready by the next morning. I spent that evening with my family, not with a red pen.</p>
-        <div class="who"><div class="avatar">RS</div><div><b>Ritu Sharma</b><span>Science Teacher · CBSE</span></div></div>
-      </div>
-      <div class="quote">
-        <span class="mark">"</span>
-        <p>The principal dashboard changed how we hold our weekly reviews. I can see every class's progress without asking anyone for a report.</p>
-        <div class="who"><div class="avatar">AK</div><div><b>A. Krishnan</b><span>Principal · ICSE School</span></div></div>
-      </div>
-      <div class="quote">
-        <span class="mark">"</span>
-        <p>Indian-language grading was the deal-breaker for us. Nothing else even attempted our Hindi paper. Marker.ai just handles it.</p>
-        <div class="who"><div class="avatar">PV</div><div><b>Priya Verma</b><span>Academic Head · State Board</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq">
-  <div class="container">
-    <div class="section-head center">
-      <div class="kicker">FAQ</div>
-      <h2>Questions, answered.</h2>
-      <p>Everything you need to know before a demo. Still unsure? Write to <a href="mailto:hello@yolearn.ai" style="color:var(--green);font-weight:600">hello@yolearn.ai</a>.</p>
-    </div>
-    <div class="faq">
-      <details open>
-        <summary>Does Marker.ai replace the teacher?</summary>
-        <p>No. The AI does the first pass; the teacher reviews and approves every mark. Nothing reaches a student until a teacher has signed off.</p>
-      </details>
-      <details>
-        <summary>What does ₹250 per student / year include?</summary>
-        <p>Everything: unlimited copies, unlimited tests, AI and on-screen teacher marking, red-pen copies, student / teacher / academic reports, and the principal dashboard. No per-page or per-copy fees.</p>
-      </details>
-      <details>
-        <summary>Which boards and languages are supported?</summary>
-        <p>Any Indian board pattern — CBSE, ICSE, state boards — and your own marking scheme. Student answers can be written in English and major Indian languages.</p>
-      </details>
-      <details>
-        <summary>How do you match each copy to the right student?</summary>
-        <p>Every copy is printed with a QR cover sheet that ties the scan to its student. No manual sorting, no mix-ups.</p>
-      </details>
-      <details>
-        <summary>Does it handle maths and science working?</summary>
-        <p>Yes — Marker.ai marks step by step and gives credit for method, not just the final answer.</p>
-      </details>
-      <details>
-        <summary>Is the marking auditable?</summary>
-        <p>Every mark carries a confidence level. Unsure answers are flagged for manual check. Admin and teacher roles are separate, and every action is recorded in an audit log.</p>
-      </details>
-      <details>
-        <summary>What reports do we get?</summary>
-        <p>Student, teacher and academic reports — including result distribution, subject performance and teacher turnaround — exportable as XLSX, CSV or PDF.</p>
-      </details>
-      <details>
-        <summary>How quickly can a school go live?</summary>
-        <p>Most schools are set up in under a week — roster upload, question-paper pattern, and first test ready to go. Our team guides you through onboarding.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA BAND ============ -->
-<section id="cta">
-  <div class="container">
-    <div class="cta-band">
-      <div class="kicker" style="color:var(--amber)">See it on your own paper</div>
-      <h2>See your own answer sheets checked.</h2>
-      <p>Bring the last test you set. We'll check a batch together on a live call and hand you back red-pen copies — no commitment.</p>
-      <div class="ctas">
-        <a class="btn btn-amber" href="https://ramitchaurasia29.github.io/exam-eval-code/#/login" target="_blank" rel="noopener">
-          Try the prototype
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      <div class="cta-row">
+        <a class="btn btn-teal" href="#try-demo" data-try-demo>
+          <span class="btn-label">Try Marker.AI</span>
+          <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
-        <a class="btn btn-outline-light" href="mailto:hello@yolearn.ai">Book a demo</a>
+        <a class="btn btn-ghost" href="#demo">
+          <span class="btn-label">Book a demo</span>
+          <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+
+      <ul class="proof">
+        <li>Works on any poor handwriting</li>
+        <li>Works with any office scanner/printer</li>
+      </ul>
+    </div>
+
+    <div class="hero-media" id="heroMedia">
+      <div class="sheet" role="img" aria-label="A student's untidy handwritten Science Unit Test 2, Class IX answer sheet for Aarav Mehta, maximum marks 15, with answers written out of order, being checked one at a time. The teacher's red remarks are written on it: nine marks out of fifteen.">
+        <img class="sheet-img" src="assets/hero/sheet-474.webp" srcset="assets/hero/sheet-474.webp 474w, assets/hero/sheet-948.webp 948w" sizes="(max-width: 900px) 80vw, 410px" width="948" height="1372" alt="" fetchpriority="high" decoding="async">
+        <svg class="mk-layer" viewBox="38 79 948 1372" aria-hidden="true">
+          <rect class="scan" x="38" y="0" width="948" height="76"/>
+          <g class="row r1" data-q="1" data-y="482" data-h="40" data-m="1" data-t="1"><path class="tk" pathLength="1" d="M790 484l17 19 36-45"/><text class="m" x="914" y="498">1/1</text></g>
+          <g class="row r2" data-q="3" data-y="565" data-h="40" data-m="1" data-t="1"><path class="tk" pathLength="1" d="M790 567l17 19 36-45"/><text class="m" x="914" y="581">1/1</text></g>
+          <g class="row r3 bad" data-q="2" data-y="648" data-h="40" data-m="0" data-t="1"><ellipse class="rc" pathLength="1" cx="290" cy="650" rx="54" ry="22" transform="rotate(-2 290 650)"/><path class="tk" pathLength="1" d="M796 628l36 40M832 628l-36 40"/><text class="m" x="914" y="664">0/1</text><text class="rm" x="100" y="700" transform="rotate(-1.2 100 700)" style="font-size:36px">Wrong. Correct: (b) Carbon dioxide</text></g>
+          <g class="row r4" data-q="4" data-y="726" data-h="40" data-m="1" data-t="1"><path class="tk" pathLength="1" d="M790 728l17 19 36-45"/><text class="m" x="914" y="742">1/1</text></g>
+          <g class="row r5 bad" data-q="6" data-y="910" data-h="90" data-m="0" data-t="4"><ellipse class="rc" pathLength="1" cx="622" cy="890" rx="94" ry="27" transform="rotate(-2 622 890)"/><path class="tk" pathLength="1" d="M796 868l36 40M832 868l-36 40"/><text class="m" x="914" y="904">0/4</text><text class="rm" x="196" y="974" transform="rotate(-1.2 196 974)" style="font-size:42px">Wrong. Air scatters blue light (Rayleigh).</text></g>
+          <g class="row r6" data-q="5" data-y="1090" data-h="120" data-m="4" data-t="4"><path class="tk" pathLength="1" d="M790 1050l17 19 36-45"/><text class="m" x="914" y="1064">4/4</text></g>
+          <g class="row r7" data-q="7" data-y="1267" data-h="90" data-m="2" data-t="3"><path class="tk" pathLength="1" d="M790 1248l17 19 36-45"/><text class="m" x="914" y="1262">2/3</text><text class="rm" x="206" y="1332" transform="rotate(-1.2 206 1332)" style="font-size:42px">Incomplete. Add CO2 and chlorophyll.</text></g>
+          <g class="total"><ellipse pathLength="1" cx="836" cy="196" rx="108" ry="64" transform="rotate(-4 836 196)"/><text x="836" y="224">9/15</text></g>
+        </svg>
+      </div>
+      <p class="tally" aria-live="off"><span class="tally-q" id="tallyQ">All 7 checked. Teacher approves.</span><span class="tally-s">Marks <b id="tallyN">9</b> / 15</span></p>
+    </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="why-title">
+    <div class="why-inner">
+      <p class="chip appear" style="--i:0">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 10.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Why schools choose Marker.ai
+      </p>
+
+      <h2 id="why-title" class="why-title" data-reveal>
+        <span class="line">Less time marking.</span>
+        <span class="line">More time teaching.</span>
+      </h2>
+
+      <p class="why-lede appear" style="--i:1">Eight reasons teachers switch to Marker.ai — and keep recommending it to the staff room next door.</p>
+
+      <ul class="caps">
+
+        <!-- 1 -->
+        <li class="cap cap-wide appear" style="--i:0">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-queue">
+              <div class="w-head"><span>Marking queue</span><span class="w-sub">Class 9A</span></div>
+              <ul class="q-list">
+                <li class="q-row" style="--o:0s"><span class="q-roll">Roll 12</span><svg class="ink" viewBox="0 0 150 22" aria-hidden="true"><path pathLength="1" d="M2 14c6-9 10 4 16-3s9 6 15-2 8 5 14-1 9 4 15-2 8 5 14-1 9 3 14-2 8 4 14-1"/></svg><span class="q-state"><i class="s s-ai">AI first pass</i><i class="s s-rev">Ready for review</i><i class="s s-ok on"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</i></span></li>
+                <li class="q-row" style="--o:-2.5s"><span class="q-roll">Roll 13</span><svg class="ink" viewBox="0 0 150 22" aria-hidden="true"><path pathLength="1" d="M2 12c7-8 9 5 16-2s9 5 16-1 8 6 15-2 9 4 15-1 8 4 14-1 10 3 15-2"/></svg><span class="q-state"><i class="s s-ai">AI first pass</i><i class="s s-rev on">Ready for review</i><i class="s s-ok"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</i></span></li>
+                <li class="q-row" style="--o:-5s"><span class="q-roll">Roll 14</span><svg class="ink" viewBox="0 0 150 22" aria-hidden="true"><path pathLength="1" d="M2 13c6-9 10 4 16-3s9 6 15-2 8 5 14-1 9 4 15-2 8 5 14-1 9 3 14-2"/></svg><span class="q-state"><i class="s s-ai on">AI first pass</i><i class="s s-rev">Ready for review</i><i class="s s-ok"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</i></span></li>
+                <li class="q-row" style="--o:-7.5s"><span class="q-roll">Roll 15</span><svg class="ink" viewBox="0 0 150 22" aria-hidden="true"><path pathLength="1" d="M2 14c6-9 10 4 16-3s9 6 15-2 8 5 14-1 9 4 15-2 8 5 14-1 9 3 14-2 8 4 14-1"/></svg><span class="q-state"><i class="s s-ai on">AI first pass</i><i class="s s-rev">Ready for review</i><i class="s s-ok"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</i></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Teacher time saved</h3>
+            <p>AI does the first pass on every copy, so teachers review instead of marking from scratch.</p>
+          </div>
+        </li>
+
+        <!-- 2 -->
+        <li class="cap cap-wide appear" style="--i:1">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-scheme">
+              <span class="pill pill-teal"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Marking scheme</span>
+              <ul class="sch-cols">
+                <li><b>Section 9A</b><span class="mini"><i>Q3</i><em>2/3</em></span></li>
+                <li><b>Section 9B</b><span class="mini"><i>Q3</i><em>2/3</em></span></li>
+                <li><b>Section 9C</b><span class="mini"><i>Q3</i><em>2/3</em></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Fair and consistent</h3>
+            <p>One marking scheme applied the same way to every copy, in every section.</p>
+          </div>
+        </li>
+
+        <!-- 3 -->
+        <li class="cap appear" style="--i:0">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-fb">
+              <div class="w-head"><span>Science Unit Test</span><span class="w-sub">Roll 14</span></div>
+              <div class="fb-row"><span class="q">Q3</span><svg class="ink" viewBox="0 0 150 22" aria-hidden="true"><path pathLength="1" d="M2 13c6-9 10 4 16-3s9 6 15-2 8 5 14-1 9 4 15-2 8 5 14-1 9 3 14-2"/></svg><span class="fb-mark">2/3</span></div>
+              <p class="fb-note"><span class="type">Good formula! Missing SI unit</span></p>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Better feedback, faster</h3>
+            <p>Mark-by-mark reasons on the student's own sheet, back while the test is still fresh.</p>
+          </div>
+        </li>
+
+        <!-- 4 (highlighted, as on the live site) -->
+        <li class="cap cap-dark appear" style="--i:1">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-gate">
+              <ol class="gate">
+                <li class="g g1"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI first pass</li>
+                <li class="g g2"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Teacher review</li>
+                <li class="g g3"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Teacher approved</li>
+                <li class="g g4"><span class="g-ico"><svg class="lk" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Released to student</li>
+              </ol>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Teacher stays in control</h3>
+            <p>Nothing reaches a student until a teacher has reviewed and approved it.</p>
+          </div>
+        </li>
+
+        <!-- 5 -->
+        <li class="cap appear" style="--i:2">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-conf">
+              <div class="w-head"><span>Confidence</span><span class="w-sub">Per mark</span></div>
+              <ul class="conf">
+                <li><span class="q">Q1</span><span class="bar"><i style="--w:92%"></i></span><span class="lvl">High</span></li>
+                <li><span class="q">Q2</span><span class="bar"><i style="--w:84%"></i></span><span class="lvl">High</span></li>
+                <li class="low"><span class="q">Q3</span><span class="bar"><i style="--w:34%"></i></span><span class="lvl">Needs check</span></li>
+              </ul>
+              <p class="flagchip"><b>Q3</b> Flagged for a manual check</p>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Marks you can verify</h3>
+            <p>Each mark carries a confidence level, and unsure answers are flagged for a manual check.</p>
+          </div>
+        </li>
+
+        <!-- 6 -->
+        <li class="cap appear" style="--i:0">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-board">
+              <div class="seg"><span class="seg-ind"></span><b>CBSE</b><b>ICSE</b><b>State Boards</b></div>
+              <p class="w-line"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Your marking scheme</p>
+              <p class="w-line"><svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Indian languages</p>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Fits your curriculum</h3>
+            <p>Your board pattern, your marking scheme, and answers in Indian languages.</p>
+          </div>
+        </li>
+
+        <!-- 7 -->
+        <li class="cap appear" style="--i:1">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-dash">
+              <div class="w-head"><span>Result distribution</span><span class="w-sub">Sample</span></div>
+              <div class="bars">
+                <span><i style="--h:26%"></i><em>A</em></span>
+                <span><i style="--h:62%"></i><em>B</em></span>
+                <span><i style="--h:88%"></i><em>C</em></span>
+                <span><i style="--h:48%"></i><em>D</em></span>
+              </div>
+              <ul class="trk">
+                <li><span>Subject performance</span><span class="track"><i style="--w:72%"></i></span></li>
+                <li><span>Teacher turnaround</span><span class="track"><i style="--w:56%"></i></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Insight for school leaders</h3>
+            <p>Result distribution, subject performance and teacher turnaround in one dashboard.</p>
+          </div>
+        </li>
+
+        <!-- 8 -->
+        <li class="cap appear" style="--i:2">
+          <div class="cap-visual" aria-hidden="true">
+            <div class="w w-audit">
+              <div class="w-head"><span>Audit log</span><span class="w-sub">Every action</span></div>
+              <ul class="log">
+                <li><span class="role r-admin">Admin</span><span class="what">Created the paper</span><time>09:12</time></li>
+                <li><span class="role r-teacher">Teacher</span><span class="what">Approved Q3, Roll 14</span><time>09:48</time></li>
+                <li><span class="role r-admin">Admin</span><span class="what">Updated the scheme</span><time>10:05</time></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cap-text">
+            <h3>Accountable by design</h3>
+            <p>Separate admin and teacher roles, with an audit log of every action.</p>
+          </div>
+        </li>
+      </ul>
+
+      <ul class="strip">
+        <li class="appear" style="--i:0"><b>Identifies the student</b><span>QR sheets match each scan to its student.</span></li>
+        <li class="appear" style="--i:1"><b>Red-pen copy back</b><span>The student's own sheet, annotated.</span></li>
+        <li class="appear" style="--i:2"><b>Marks maths working</b><span>Credit for method, not only the answer.</span></li>
+        <li class="appear" style="--i:3"><b>Indian languages</b><span>Grades answers in Indian languages.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QR glyphs reused by the cover-sheet widget -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="qr-a" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" d="M0 0h3v3H0zM.55.55v1.9h1.9V.55zM8 0h3v3H8zM8.55.55v1.9h1.9V.55zM0 8h3v3H0zM.55 8.55v1.9h1.9v-1.9z"/><path d="M1 1h1v1H1zM9 1h1v1H9zM1 9h1v1H1zM4 0h1v1H4zM6 1h1v1H6zM4 2h2v1H4zM0 4h1v1H0zM2 4h2v1H2zM5 4h1v2H5zM7 4h1v1H7zM9 4h2v1H9zM3 6h1v1H3zM8 6h1v1H8zM10 6h1v2h-1zM4 8h1v1H4zM6 8h2v1H6zM9 9h2v1H9zM5 10h1v1H5zM7 10h1v1H7z"/></symbol>
+      <symbol id="qr-b" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" d="M0 0h3v3H0zM.55.55v1.9h1.9V.55zM8 0h3v3H8zM8.55.55v1.9h1.9V.55zM0 8h3v3H0zM.55 8.55v1.9h1.9v-1.9z"/><path d="M1 1h1v1H1zM9 1h1v1H9zM1 9h1v1H1zM5 0h2v1H5zM4 1h1v2H4zM7 2h1v1H7zM1 4h1v1H1zM3 4h1v1H3zM6 4h2v1H6zM9 4h1v2H9zM4 5h1v2H4zM6 6h2v1H6zM0 6h2v1H0zM10 8h1v2h-1zM4 9h2v1H4zM7 8h1v1H7zM6 10h2v1H6zM9 10h1v1H9z"/></symbol>
+    </defs>
+  </svg>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="how-inner">
+      <div class="how-intro">
+        <p class="chip appear" style="--i:0">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 10.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          How it works
+        </p>
+        <h2 id="how-title" class="why-title" data-reveal>
+          <span class="line">From answer sheet to approved result</span>
+          <span class="line">in five steps.</span>
+        </h2>
+        <p class="why-lede appear" style="--i:1">No training required. If you can upload a PDF, you can use Marker.ai.</p>
+      </div>
+
+      <div class="how-track">
+        <div class="how-stick">
+          <div class="how-grid">
+
+            <div class="how-side">
+            <div class="how-tabs" role="tablist" aria-orientation="vertical" aria-label="How Marker.ai works, step by step">
+              <span class="how-ind" aria-hidden="true"></span>
+              <button class="how-tab" role="tab" id="how-t1" aria-selected="true" aria-controls="how-p1" type="button"><i class="how-dot"></i>Set up the paper</button>
+              <button class="how-tab" role="tab" id="how-t2" aria-selected="false" aria-controls="how-p2" type="button" tabindex="-1"><i class="how-dot"></i>Print QR sheets</button>
+              <button class="how-tab" role="tab" id="how-t3" aria-selected="false" aria-controls="how-p3" type="button" tabindex="-1"><i class="how-dot"></i>Scan &amp; upload</button>
+              <button class="how-tab" role="tab" id="how-t4" aria-selected="false" aria-controls="how-p4" type="button" tabindex="-1"><i class="how-dot"></i>AI marks</button>
+              <button class="how-tab" role="tab" id="how-t5" aria-selected="false" aria-controls="how-p5" type="button" tabindex="-1"><i class="how-dot"></i>Teacher reviews</button>
+            </div>
+              <p class="how-count" aria-hidden="true"><span><b>1</b> / 5</span><span class="how-prog"><i></i></span></p>
+              <p class="how-hint" aria-hidden="true"><span></span>Scroll to explore each step</p>
+            </div>
+
+            <div class="how-stage">
+
+              <!-- 1 · Set up the paper -->
+              <article class="how-panel" id="how-p1">
+                <header class="how-copy">
+                  <p class="chip"><i class="how-dot on"></i>Set up the paper<span class="how-step">Step 1 of 5</span></p>
+                  <h3>Add question paper &amp; scheme</h3>
+                  <p class="how-desc">Upload the paper. AI drafts the marking scheme from it, and you edit any row before proceeding.</p>
+                </header>
+                <div class="how-visual" role="img" aria-label="Sample paper setup screen: a physics mid-term PDF uploaded and an AI-drafted marking scheme">
+                  <div class="how-frame"><div class="hw hw-paper">
+                    <div class="hw-bar"><span class="hw-title"><svg class="hw-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marker.ai</b><span>Paper setup</span></span><span class="hw-ctl"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg><svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span></div>
+                    <div class="hw-body">
+                      <div class="hp-top a" style="--d:0">
+                        <div class="hp-cell hp-file"><svg class="hp-doc" viewBox="0 0 20 20"><path d="M5 2.5h6.5L15 6v11.5H5z M11.5 2.5V6H15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span><small>Question paper</small><b>physics_midterm_2026.pdf</b></span><span class="hp-ok"><svg class="tk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Uploaded</span></div>
+                        <div class="hp-cell"><small>Subject</small><b>Physics · Class X</b></div>
+                        <div class="hp-cell"><small>Total marks</small><b>50</b></div>
+                      </div>
+                      <p class="hw-label a" style="--d:1">Marking scheme <span class="tag">AI drafted</span></p>
+                      <ol class="hp-rows">
+                        <li class="a" style="--d:2"><span class="q">Q1</span><span class="hp-t">State Newton's second law</span><span class="hp-m">2</span></li>
+                        <li class="a" style="--d:3"><span class="q">Q2</span><span class="hp-t">Define momentum</span><span class="hp-m">3</span></li>
+                        <li class="a" style="--d:4"><span class="q">Q3</span><span class="hp-t">Unit of work</span><span class="hp-m">1</span></li>
+                        <li class="a" style="--d:5"><span class="q">Q4</span><span class="hp-t">Explain inertia with example</span><span class="hp-m">5</span></li>
+                        <li class="a" style="--d:6"><span class="q">Q5</span><span class="hp-t">Derive F = ma from scratch</span><span class="hp-m">5</span></li>
+                      </ol>
+                      <p class="hp-more a" style="--d:7">Showing 5 of 14 questions</p>
+                    </div>
+                  </div></div>
+                </div>
+              </article>
+
+              <!-- 2 · Print QR sheets -->
+              <article class="how-panel" id="how-p2">
+                <header class="how-copy">
+                  <p class="chip"><i class="how-dot on"></i>Print QR sheets<span class="how-step">Step 2 of 5</span></p>
+                  <h3>Tie each copy to a student</h3>
+                  <p class="how-desc">Every student gets a cover sheet with their own QR code, so each scan finds its owner without anyone typing a roll number.</p>
+                </header>
+                <div class="how-visual" role="img" aria-label="Sample QR cover sheets for 40 students in Class X-A, with a button to download all as a PDF">
+                  <div class="how-frame"><div class="hw hw-qrs">
+                    <div class="hw-bar"><span class="hw-title"><svg class="hw-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marker.ai</b><span>QR cover sheets</span></span><span class="hw-ctl"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg><svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span></div>
+                    <div class="hw-body">
+                      <p class="hq-sub a" style="--d:0"><b>40 students</b><span>Class X-A · Physics mid-term</span></p>
+                      <ul class="hq-grid">
+                        <li class="hq-card a" style="--d:1"><svg class="hq-qr"><use href="#qr-a"/></svg><span><b>Priya Sharma</b><small>Roll 01</small></span></li>
+                        <li class="hq-card a" style="--d:2"><svg class="hq-qr"><use href="#qr-b"/></svg><span><b>Aarav Sharma</b><small>Roll 02</small></span></li>
+                        <li class="hq-card a" style="--d:3"><svg class="hq-qr"><use href="#qr-a"/></svg><span><b>Meera Joshi</b><small>Roll 03</small></span></li>
+                        <li class="hq-card a" style="--d:4"><svg class="hq-qr"><use href="#qr-b"/></svg><span><b>Rohit Patel</b><small>Roll 04</small></span></li>
+                        <li class="hq-card a" style="--d:5"><svg class="hq-qr"><use href="#qr-a"/></svg><span><b>Ananya Reddy</b><small>Roll 05</small></span></li>
+                        <li class="hq-card a" style="--d:6"><svg class="hq-qr"><use href="#qr-b"/></svg><span><b>Dev Kumar</b><small>Roll 06</small></span></li>
+                      </ul>
+                      <p class="hq-dl a" style="--d:7"><svg viewBox="0 0 20 20"><path d="M10 3.5v9M6 9l4 4 4-4M4.5 16.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download all 40 cover sheets (PDF)</p>
+                    </div>
+                  </div></div>
+                </div>
+              </article>
+
+              <!-- 3 · Scan & upload -->
+              <article class="how-panel" id="how-p3">
+                <header class="how-copy">
+                  <p class="chip"><i class="how-dot on"></i>Scan &amp; upload<span class="how-step">Step 3 of 5</span></p>
+                  <h3>Bulk upload answer sheets</h3>
+                  <p class="how-desc">Scan on any office scanner and drop the PDFs in, up to 200 at once. The QR on each cover sheet matches every copy to its student.</p>
+                </header>
+                <div class="how-visual" role="img" aria-label="Sample upload screen: four scanned PDF batches, twenty of forty copies matched to students by QR code">
+                  <div class="how-frame"><div class="hw hw-up">
+                    <div class="hw-bar"><span class="hw-title"><svg class="hw-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marker.ai</b><span>Upload answer sheets</span></span><span class="hw-ctl"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg><svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span></div>
+                    <div class="hw-body">
+                      <div class="hu-drop a" style="--d:0"><span class="hu-ico"><svg viewBox="0 0 20 20"><path d="M10 13V4M6.5 7.5L10 4l3.5 3.5M4 13.5v2.5h12v-2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Drop scanned PDFs here</b><small>or click to browse · up to 200 at once</small></span></div>
+                      <ul class="hu-files">
+                        <li class="a" style="--d:1"><span class="hu-n">batch_1_roll_01-10.pdf</span><span class="hu-sz">12.4 MB</span><span class="hu-st st-ok"><svg class="ck" viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>10 matched</span></li>
+                        <li class="a" style="--d:2"><span class="hu-n">batch_2_roll_11-20.pdf</span><span class="hu-sz">14.1 MB</span><span class="hu-st st-ok"><svg class="ck" viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>10 matched</span></li>
+                        <li class="a" style="--d:3"><span class="hu-n">batch_3_roll_21-30.pdf</span><span class="hu-sz">13.8 MB</span><span class="hu-st st-run"><i class="spin"></i>Matching…</span></li>
+                        <li class="a" style="--d:4"><span class="hu-n">batch_4_roll_31-40.pdf</span><span class="hu-sz">11.9 MB</span><span class="hu-st st-wait">Queued</span></li>
+                      </ul>
+                      <div class="hu-foot a" style="--d:5">
+                        <div class="hu-prog"><span><b>20</b> of 40 matched</span><span class="hu-bar"><i></i></span></div>
+                        <span class="hu-fact">QR auto-matched</span>
+                        <span class="hu-fact"><b>0</b> issues</span>
+                      </div>
+                    </div>
+                  </div></div>
+                </div>
+              </article>
+
+              <!-- 4 · AI marks -->
+              <article class="how-panel" id="how-p4">
+                <header class="how-copy">
+                  <p class="chip"><i class="how-dot on"></i>AI marks<span class="how-step">Step 4 of 5</span></p>
+                  <h3>Step-by-step against scheme</h3>
+                  <p class="how-desc">AI marks every answer against your scheme, one step at a time. Answers it is unsure about are flagged for a teacher to check.</p>
+                </header>
+                <div class="how-visual" role="img" aria-label="Sample AI marking progress: 30 of 40 copies marked, with a live list of marks and summary figures">
+                  <div class="how-frame"><div class="hw hw-ai">
+                    <div class="hw-bar"><span class="hw-title"><svg class="hw-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marker.ai</b><span>AI marking in progress</span></span><span class="hw-ctl"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg><svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span></div>
+                    <div class="hw-body">
+                      <div class="hm-top a" style="--d:0"><span class="hm-pct">75%</span><span class="hm-eta"><b>30 of 40 copies marked</b><small>~2 minutes remaining</small></span></div>
+                      <div class="hm-bar a" style="--d:0"><i></i></div>
+                      <ul class="hm-list">
+                        <li class="a" style="--d:1"><span class="hm-n">Priya Sharma</span><span class="hm-s">42/50</span><span class="hm-t">12s ago</span></li>
+                        <li class="a" style="--d:2"><span class="hm-n">Aarav Sharma</span><span class="hm-s">38.5/50</span><span class="hm-t">18s ago</span></li>
+                        <li class="a" style="--d:3"><span class="hm-n">Meera Joshi</span><span class="hm-s">45/50</span><span class="hm-t">26s ago</span></li>
+                        <li class="hm-now a" style="--d:4"><span class="hm-n"><i class="pulse"></i>Rohit Patel — Q7…</span><span class="hm-s"></span><span class="hm-t">now</span></li>
+                        <li class="hm-q a" style="--d:5"><span class="hm-n">Ananya Reddy</span><span class="hm-s"></span><span class="hm-t">queued</span></li>
+                      </ul>
+                      <div class="hm-stats">
+                        <div class="a" style="--d:6"><b>38.2</b><small>Avg</small></div>
+                        <div class="hm-flag a" style="--d:7"><b>3</b><small>Flagged</small></div>
+                        <div class="a" style="--d:8"><b>8s</b><small>Per copy</small></div>
+                        <div class="a" style="--d:9"><b>97%</b><small>Answers confident</small></div>
+                      </div>
+                    </div>
+                  </div></div>
+                </div>
+              </article>
+
+              <!-- 5 · Teacher reviews -->
+              <article class="how-panel" id="how-p5">
+                <header class="how-copy">
+                  <p class="chip"><i class="how-dot on"></i>Teacher reviews<span class="how-step">Step 5 of 5</span></p>
+                  <h3>Approve &amp; release</h3>
+                  <p class="how-desc">The teacher checks the red-pen copy, changes any mark, and approves. Nothing reaches a student before that.</p>
+                </header>
+                <div class="how-visual" role="img" aria-label="Sample teacher review screen: Aarav Sharma's red-pen marked physics answer sheet beside per-question confidence, with one answer flagged and an approve and release button">
+                  <div class="how-frame"><div class="hw hw-rev">
+                    <div class="hw-bar"><span class="hw-title"><svg class="hw-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Marker.ai</b><span>Teacher review</span></span><span class="hw-ctl"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg><svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span></div>
+                    <div class="hr">
+                      <div class="hr-sheet">
+                        <div class="hr-seg a" style="--d:0"><b class="on">With red pen</b><b>Original</b></div>
+                        <p class="hr-id a" style="--d:1">Name: Aarav Sharma · Class: X-A · Roll No. 02<br>Subject: Physics · Exam: Mid-term 2026</p>
+                        <ol class="hr-qs">
+                          <li class="a" style="--d:2"><span class="q">Q1.</span><span class="hr-hand">Force equals mass times acceleration</span><span class="hr-m"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>2/2</span></li>
+                          <li class="a" style="--d:3"><span class="q">Q2.</span><span class="hr-hand">Mass × velocity</span><span class="hr-m"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>3/3</span></li>
+                          <li class="a" style="--d:4"><span class="q">Q3.</span><span class="hr-hand">Joule</span><span class="hr-m"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1/1</span></li>
+                          <li class="hr-long a" style="--d:5"><span class="q">Q4.</span><span class="hr-hand">A book stays on the table until someone pushes it…</span><span class="hr-m">3.5/5</span><span class="hr-pen">Good example! Missing the word “inertia”.</span></li>
+                        </ol>
+                      </div>
+                      <div class="hr-side">
+                        <div class="hr-stu a" style="--d:1"><span class="hr-av">AS</span><span><b>Aarav Sharma</b><small>Class X-A · Roll 02</small></span><span class="hr-score"><small>Score</small><b>38.5</b></span></div>
+                        <p class="hr-filter a" style="--d:2"><span class="on">All questions <b>14</b></span><span>Needs a look <b>1</b></span></p>
+                        <div class="hr-card a" style="--d:3"><p><b>Q1</b><span>2 out of 2</span></p><small>State Newton's second law</small><em class="hr-conf"><i></i>Confident · 100% sure</em></div>
+                        <div class="hr-card hr-look a" style="--d:4"><p><b>Q4</b><span>3.5 out of 5</span></p><small>Explain inertia with example</small><em class="hr-conf"><i></i>Needs review · 74% sure · Alternative phrasing</em></div>
+                        <p class="hr-approve a" style="--d:5"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve &amp; release to student</p>
+                      </div>
+                    </div>
+                  </div></div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-end appear">
+        <img class="how-end-photo" src="assets/how/banner-1792.webp" srcset="assets/how/banner-1200.webp 1200w, assets/how/banner-1792.webp 1792w" sizes="(max-width: 1280px) 100vw, 1224px" width="1792" height="768" alt="A school principal smiling as she reviews papers at her desk" loading="lazy" decoding="async">
+        <div class="how-end-copy">
+          <p class="how-close">Nothing reaches a student until a teacher has approved it.</p>
+          <a class="btn btn-dark" href="#demo"><span class="btn-label">Book a demo</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="wordmark" style="font-size:24px">
-          <span class="peace" style="background:var(--amber);color:var(--green)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
-          <span>Marker<span class="ai">.ai</span></span>
-        </div>
-        <p>AI Evaluation Platform for Schools. Scan copies. Check against your scheme. Hand each student a red-pen copy.</p>
-        <p style="color:rgba(255,255,255,.5);font-size:13px">A product by <a href="https://yolearn.ai" target="_blank" rel="noopener" style="color:#fff;font-weight:600;display:inline;padding:0">Yolearn.ai</a></p>
+  <section class="roles" id="roles" aria-labelledby="roles-title">
+    <div class="roles-inner">
+      <div class="roles-head">
+        <p class="chip appear" style="--i:0">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 10.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Built for every role
+        </p>
+        <h2 id="roles-title" class="why-title" data-reveal>
+          <span class="line">A platform for the whole school.</span>
+        </h2>
+        <p class="why-lede appear" style="--i:1">Teachers, principals and administrators — each gets the view they need, with the controls that match.</p>
       </div>
-      <div>
-        <h5>Product</h5>
+
+      <ul class="rc-grid">
+      <li class="rc appear" id="teachers" style="--i:0">
+        <span class="rc-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 20l1-4L15.5 5.5a2 2 0 0 1 2.8 2.8L7.8 18.8 4 20z"/><path pathLength="1" d="M13.5 7.5l3 3"/><path pathLength="1" d="M12 20.5h8"/></svg></span>
+        <h3>For Teachers</h3>
+        <p class="rc-lead">Mark a full class in minutes, not evenings.</p>
+        <img class="rc-photo" src="assets/roles/teachers-600.webp" srcset="assets/roles/teachers-600.webp 600w, assets/roles/teachers-1200.webp 1200w" sizes="(max-width: 980px) 92vw, 380px" width="1200" height="800" alt="A teacher helping two students with their notebooks in a classroom" loading="lazy" decoding="async">
+        <ul class="rc-list">
+          <li>Red-pen copy beside every question</li><li>One-click approve or override</li><li>Comment bank for common feedback</li><li>Question-wise insights per student</li>
+        </ul>
+      </li>
+      <li class="rc appear" style="--i:1">
+        <span class="rc-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 3.5V20h16.5"/><rect pathLength="1" x="7" y="13" width="3" height="7" rx=".6"/><rect pathLength="1" x="11.5" y="9" width="3" height="11" rx=".6"/><rect pathLength="1" x="16" y="5" width="3" height="15" rx=".6"/></svg></span>
+        <h3>For Principals</h3>
+        <p class="rc-lead">See how your school is really doing.</p>
+        <img class="rc-photo" src="assets/roles/principals-600.webp" srcset="assets/roles/principals-600.webp 600w, assets/roles/principals-1200.webp 1200w" sizes="(max-width: 980px) 92vw, 380px" width="1200" height="800" alt="A school principal reviewing information on a laptop in their office" loading="lazy" decoding="async">
+        <ul class="rc-list">
+          <li>Result distribution by class &amp; subject</li><li>Teacher turnaround &amp; load tracking</li><li>Weak-topic alerts across grades</li><li>Board-ready reports in one click</li>
+        </ul>
+      </li>
+      <li class="rc appear" style="--i:2">
+        <span class="rc-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6l7-3z"/><path pathLength="1" d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span>
+        <h3>For Admins</h3>
+        <p class="rc-lead">Deploy across grades without the chaos.</p>
+        <img class="rc-photo" src="assets/roles/admins-600.webp" srcset="assets/roles/admins-600.webp 600w, assets/roles/admins-1200.webp 1200w" sizes="(max-width: 980px) 92vw, 380px" width="1200" height="800" alt="A school administrator working on a laptop in an office" loading="lazy" decoding="async">
+        <ul class="rc-list">
+          <li>Separate admin &amp; teacher roles</li><li>Audit log of every action</li><li>SSO &amp; school ERP integration</li><li>Bulk roster &amp; batch import</li>
+        </ul>
+      </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="pricing-inner">
+      <div class="pr-top">
+        <div class="pr-left">
+          <div class="pr-head">
+            <p class="chip appear" style="--i:0">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 10.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              One simple plan
+            </p>
+            <h2 id="pricing-title" class="why-title" data-reveal>
+              <span class="line">Straightforward pricing.</span>
+              <span class="line">No surprises.</span>
+            </h2>
+            <p class="why-lede appear" style="--i:1">No per-page fees. No per-copy fees. One flat price per student, for the whole school year.</p>
+          </div>
+          <p class="pr-foot appear" style="--i:2">Volume discounts for networks of 10+ schools.</p>
+        </div>
+
+        <article class="pr-card appear" style="--i:1">
+          <div class="pr-card-top">
+            <div class="pr-plan">
+              <h3>All-inclusive school plan</h3>
+              <p class="pr-price"><span class="pr-cur">₹</span><span class="pr-amt">250</span><span class="pr-per">per student &middot; per year</span></p>
+            </div>
+          </div>
+
+          <div class="pr-incl">
+            <p class="pr-label">What&rsquo;s included</p>
+            <ul class="pr-list">
+            <li><svg class="pr-tk" viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path pathLength="1" d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Any number of copies and tests</li>
+            <li><svg class="pr-tk" viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path pathLength="1" d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No per-page or per-copy fees</li>
+            <li><svg class="pr-tk" viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path pathLength="1" d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI and on-screen teacher marking</li>
+            <li><svg class="pr-tk" viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path pathLength="1" d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Red-pen copies, reports, dashboard</li>
+            <li><svg class="pr-tk" viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path pathLength="1" d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Principal dashboard &amp; audit log</li>
+            <li><svg class="pr-tk" viewBox="0 0 20 20" aria-hidden="true"><circle pathLength="1" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path pathLength="1" d="M6.6 10.2l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Indian-language answer grading</li>
+            </ul>
+            <div class="pr-cta">
+              <a class="btn btn-teal" href="#demo"><span class="btn-label">Book a demo</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a class="btn btn-ghost" href="#try-demo" data-try-demo><span class="btn-label">Try it</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="pr-cmp appear" style="--i:0">
+        <figure class="pr-cmp-photo">
+          <img src="assets/vs/results-1280.webp" srcset="assets/vs/results-800.webp 800w, assets/vs/results-1280.webp 1280w, assets/vs/results-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 760px" width="1280" height="960" alt="A smiling school principal gesturing at a monitor that shows a school results dashboard with sample data for an imaginary school" loading="lazy" decoding="async">
+          <!-- AI-generated photo of a non-real person with a composited sample-data screen, see assets/vs/PROVENANCE.md -->
+        </figure>
+        <div class="pr-cmp-body">
+        <h3>Marker.ai vs other evaluation tools</h3>
+        <div class="pr-table-wrap">
+          <table class="pr-table">
+            <thead><tr><th scope="col">Capability</th><th scope="col" class="pr-col-us">Marker.ai</th><th scope="col">Others</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Simple pricing: one flat fee per student</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Identifies the student from the scan</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Returns an annotated red-pen copy</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Marks maths working step by step</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Grades Indian-language answers</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Textbook integration</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Evaluation &amp; rubric creator</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            <tr><th scope="row">Principal dashboard</th><td class="pr-yes"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="sr-only">Yes</span></td><td class="pr-no"><span class="pr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sr-only">No</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tq" id="testimonials" aria-labelledby="tq-title">
+    <div class="tq-inner">
+      <div class="tq-grid" role="group" aria-roledescription="carousel" aria-label="What educators say">
+        <div class="tq-left">
+          <div class="tq-head">
+            <p class="chip appear" style="--i:0">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12v8H9.5L6 16.5v-3H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              What educators say
+            </p>
+            <h2 id="tq-title" class="why-title" data-reveal>
+              <span class="line">Trusted by</span>
+              <span class="line">the staff room.</span>
+            </h2>
+            <p class="why-lede appear" style="--i:1">From principals to Class X science teachers &mdash; Marker.ai fits into the way schools already work.</p>
+          </div>
+          <div class="tq-ctl appear" style="--i:2">
+            <button type="button" class="tq-btn tq-prev" aria-label="Previous testimonial"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="tq-btn tq-next" aria-label="Next testimonial"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="tq-count" aria-hidden="true"><b>1</b> / 3</p>
+          </div>
+        </div>
+        <div class="tq-stage appear" style="--i:1" aria-live="polite">
+            <figure class="tq-slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+              <div class="tq-top">
+                <img class="tq-photo" src="assets/people/ritu-sharma-192.webp" srcset="assets/people/ritu-sharma-192.webp 1x, assets/people/ritu-sharma-384.webp 2x" width="183" height="183" alt="Ritu Sharma, Science Teacher" loading="lazy" decoding="async">
+                <svg class="tq-qm" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M52 4C28 8 6 26 6 52v22h40V40H26c1-14 12-24 26-28ZM112 4C88 8 66 26 66 52v22h40V40H86c1-14 12-24 26-28Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+              <blockquote class="tq-quote"><p>Two hundred mid-term copies, checked and ready by the next morning. I spent that evening with my family, not with a red pen.</p></blockquote>
+              <figcaption class="tq-who"><strong>Ritu Sharma</strong><span>Science Teacher &middot; Podar International School</span></figcaption>
+            </figure>
+            <figure class="tq-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+              <div class="tq-top">
+                <img class="tq-photo" src="assets/people/a-krishnan-192.webp" srcset="assets/people/a-krishnan-192.webp 1x, assets/people/a-krishnan-384.webp 2x" width="183" height="183" alt="A. Krishnan, Principal" loading="lazy" decoding="async">
+                <svg class="tq-qm" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M52 4C28 8 6 26 6 52v22h40V40H26c1-14 12-24 26-28ZM112 4C88 8 66 26 66 52v22h40V40H86c1-14 12-24 26-28Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+              <blockquote class="tq-quote"><p>The principal dashboard changed how we hold our weekly reviews. I can see every class&rsquo;s progress without asking anyone for a report.</p></blockquote>
+              <figcaption class="tq-who"><strong>A. Krishnan</strong><span>Principal &middot; Pathways World School</span></figcaption>
+            </figure>
+            <figure class="tq-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+              <div class="tq-top">
+                <img class="tq-photo" src="assets/people/priya-verma-192.webp" srcset="assets/people/priya-verma-192.webp 1x, assets/people/priya-verma-384.webp 2x" width="183" height="183" alt="Priya Verma, Academic Head" loading="lazy" decoding="async">
+                <svg class="tq-qm" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M52 4C28 8 6 26 6 52v22h40V40H26c1-14 12-24 26-28ZM112 4C88 8 66 26 66 52v22h40V40H86c1-14 12-24 26-28Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+              <blockquote class="tq-quote"><p>Indian-language grading was the deal-breaker for us. Nothing else even attempted our Hindi paper. Marker.ai just handles it.</p></blockquote>
+              <figcaption class="tq-who"><strong>Priya Verma</strong><span>Academic Head &middot; Dhirubhai Ambani International School</span></figcaption>
+            </figure>
+        </div>
+        <p class="tq-note">Portraits are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fq" id="faq" aria-labelledby="fq-title">
+    <div class="fq-inner">
+      <div class="fq-grid">
+        <div class="fq-left">
+          <p class="chip appear" style="--i:0">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5M10 13.6v.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            FAQ
+          </p>
+          <h2 id="fq-title" class="why-title" data-reveal>
+            <span class="line">Questions,</span>
+            <span class="line">answered.</span>
+          </h2>
+          <p class="why-lede appear" style="--i:1">Everything you need to know before a demo. Still unsure? Write to <a class="fq-mail" href="mailto:hello@yolearn.ai">hello@yolearn.ai</a>.</p>
+          <a class="btn btn-teal appear" style="--i:2" href="#demo"><span class="btn-label">Book a demo</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+        <div class="fq-list">
+          <details class="fq-item appear" style="--i:0" open>
+            <summary><span class="fq-q">Does Marker.ai replace the teacher?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">No. The AI does the first pass; the teacher reviews and approves every mark. Nothing reaches a student until a teacher has signed off.</p>
+          </details>
+          <details class="fq-item appear" style="--i:1">
+            <summary><span class="fq-q">What does &#8377;250 per student / year include?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Everything: unlimited copies, unlimited tests, AI and on-screen teacher marking, red-pen copies, student / teacher / academic reports, and the principal dashboard. No per-page or per-copy fees.</p>
+          </details>
+          <details class="fq-item appear" style="--i:2">
+            <summary><span class="fq-q">Which boards and languages are supported?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Any Indian board pattern &mdash; CBSE, ICSE, state boards &mdash; and your own marking scheme. Student answers can be written in English and major Indian languages.</p>
+          </details>
+          <details class="fq-item appear" style="--i:3">
+            <summary><span class="fq-q">How do you match each copy to the right student?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Every copy is printed with a QR cover sheet that ties the scan to its student. No manual sorting, no mix-ups.</p>
+          </details>
+          <details class="fq-item appear" style="--i:4">
+            <summary><span class="fq-q">Does it handle maths and science working?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Yes &mdash; Marker.ai marks step by step and gives credit for method, not just the final answer.</p>
+          </details>
+          <details class="fq-item appear" style="--i:5">
+            <summary><span class="fq-q">Is the marking auditable?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Every mark carries a confidence level. Unsure answers are flagged for manual check. Admin and teacher roles are separate, and every action is recorded in an audit log.</p>
+          </details>
+          <details class="fq-item appear" style="--i:5">
+            <summary><span class="fq-q">What reports do we get?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Student, teacher and academic reports &mdash; including result distribution, subject performance and teacher turnaround &mdash; exportable as XLSX, CSV or PDF.</p>
+          </details>
+          <details class="fq-item appear" style="--i:5">
+            <summary><span class="fq-q">How quickly can a school go live?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+            <p class="fq-a">Most schools are set up in under a week &mdash; roster upload, question-paper pattern, and first test ready to go. Our team guides you through onboarding.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="close">
+  <!-- Backdrop photo: CC0, see assets/photos/PROVENANCE.md -->
+  <img class="close-photo" src="assets/photos/closing-1200.webp" srcset="assets/photos/closing-1200.webp 1200w, assets/photos/closing-2400.webp 2400w" sizes="100vw" width="2400" height="1800" alt="" loading="lazy" decoding="async">
+  <section class="cb" id="cta" aria-labelledby="cb-title">
+    <span id="demo" class="cb-anchor"></span>
+    <div class="cb-inner">
+      <div class="cb-card appear">
+        <div class="cb-art" aria-hidden="true">
+          <i class="cb-glow cb-glow-a"></i>
+          <i class="cb-glow cb-glow-b"></i>
+          <i class="cb-dots"></i>
+          <svg class="cb-arcs" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#2fd1ae" stroke-width="1">
+            <circle cx="400" cy="150" r="130" opacity=".22"/><circle cx="400" cy="150" r="210" opacity=".15"/><circle cx="400" cy="150" r="300" opacity=".1"/><circle cx="400" cy="150" r="400" opacity=".06"/>
+          </svg>
+          <div class="cb-w cb-w-l">
+            <div class="cbw-bar"><span>Aarav Sharma</span><em>Roll 02</em></div>
+            <ul class="cbw-rows">
+              <li><span>Q1</span><i>Force = mass × acceleration</i><b>2/2</b></li>
+              <li><span>Q2</span><i>Mass × velocity</i><b>3/3</b></li>
+              <li class="cbw-flag"><span>Q4</span><i>Explain inertia with an example</i><b>3.5/5</b></li>
+            </ul>
+            <p class="cbw-pen">Good example! Missing the word &ldquo;inertia&rdquo;.</p>
+          </div>
+          <div class="cb-w cb-w-r">
+            <div class="cbw-bar"><span>Physics mid-term</span><em>Class X-A</em></div>
+            <div class="cbw-score"><b>38.5</b><span>/ 50</span></div>
+            <div class="cbw-meter"><i></i></div>
+            <p class="cbw-stat"><b>13</b> confident <span>&middot;</span> <b>1</b> needs a look</p>
+          </div>
+        </div>
+        <p class="chip">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3" width="13" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 8h6M7 11h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          See it on your own paper
+        </p>
+        <h2 id="cb-title" class="why-title" data-reveal>
+          <span class="line">See your own</span>
+          <span class="line">answer sheets checked.</span>
+        </h2>
+        <p class="why-lede">Bring the last test you set. We&rsquo;ll check a batch together on a live call and hand you back red-pen copies &mdash; no commitment.</p>
+        <div class="cb-actions">
+          <a class="btn btn-teal" href="#try-demo" data-try-demo><span class="btn-label">Try Marker.AI</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-ghost" href="#demo"><span class="btn-label">Book a demo</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+        <div class="cb-get">
+          <p class="cb-get-h">You&rsquo;ll get</p>
+          <ul class="cb-get-list">
+            <li><svg class="cb-chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path pathLength="1" d="M7.2 12.4l3.2 3.2 6.4-6.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A batch checked together on a live call</li>
+            <li><svg class="cb-chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path pathLength="1" d="M7.2 12.4l3.2 3.2 6.4-6.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Red-pen copies handed back</li>
+            <li><svg class="cb-chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path pathLength="1" d="M7.2 12.4l3.2 3.2 6.4-6.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No commitment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="ft">
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="ft-logo" href="#top" aria-label="Marker.ai, back to top">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#0C1815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#00997A"/></svg>
+          <span>Marker<b>.ai</b></span>
+        </a>
+        <p class="ft-blurb">AI Evaluation Platform for Schools. Scan copies. Check against your scheme. Hand each student a red-pen copy.</p>
+        <p class="ft-by">A product by <a href="https://yolearn.ai" target="_blank" rel="noopener">Yolearn.ai</a></p>
+      </div>
+      <nav class="ft-col" aria-label="Product">
+        <h2 class="ft-h">Product</h2>
         <ul>
           <li><a href="#why">Why Marker.ai</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#roles">For schools</a></li>
           <li><a href="#pricing">Pricing</a></li>
         </ul>
-      </div>
-      <div>
-        <h5>Company</h5>
+      </nav>
+      <nav class="ft-col" aria-label="Company">
+        <h2 class="ft-h">Company</h2>
         <ul>
           <li><a href="https://yolearn.ai" target="_blank" rel="noopener">Yolearn.ai</a></li>
           <li><a href="mailto:hello@yolearn.ai">Contact</a></li>
-          <li><a href="#cta">Book a demo</a></li>
+          <li><a href="#demo">Book a demo</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
-      </div>
-      <div>
-        <h5>Get started</h5>
+      </nav>
+      <nav class="ft-col" aria-label="Get started">
+        <h2 class="ft-h">Get started</h2>
         <ul>
-          <li><a href="https://ramitchaurasia29.github.io/exam-eval-code/#/login" target="_blank" rel="noopener">Login</a></li>
-          <li><a href="https://ramitchaurasia29.github.io/exam-eval-code/#/login" target="_blank" rel="noopener">Try the prototype</a></li>
+          <li><a href="/app/#/login">Login</a></li>
+          <li><a href="#try-demo" data-try-demo>Try Marker.AI</a></li>
           <li><a href="mailto:hello@yolearn.ai">Enterprise</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
-    <div class="foot-bottom">
-      <div>© 2026 Marker.ai · by Yolearn.ai · All rights reserved.</div>
-      <div>Made with care for Indian schools.</div>
+    <div class="ft-word" aria-hidden="true"></div>
+    <div class="ft-bottom">
+      <p>&copy; 2026 Marker.ai &middot; by Yolearn.ai &middot; All rights reserved.</p>
+      <p>Made with care for Indian schools.</p>
     </div>
   </div>
 </footer>
+</div>
+
+
+
+<dialog class="dg" id="demoDialog" aria-labelledby="dg-title">
+  <div class="dg-head">
+    <div>
+      <h2 id="dg-title">Book a live school demo</h2>
+      <p>Bring your last question paper &mdash; we&rsquo;ll grade a batch together.</p>
+    </div>
+    <button type="button" class="dg-x" id="dgClose" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <form class="dg-form" id="demoForm">
+    <div class="dg-field"><label for="dSchool">School name</label><input id="dSchool" name="school" type="text" required autocomplete="organization" placeholder="e.g. Greenfield Public School"></div>
+    <div class="dg-field"><label for="dName">Your name &amp; role</label><input id="dName" name="name" type="text" required autocomplete="name" placeholder="e.g. Priya Raman, Exam Cell Head"></div>
+    <div class="dg-field"><label for="dEmail">Work email or phone</label><input id="dEmail" name="contact" type="text" required autocomplete="email" placeholder="e.g. principal@school.edu.in or +91 98..."></div>
+    <div class="dg-field"><label for="dStudents">Approximate student count</label>
+      <select id="dStudents" name="students">
+        <option>Under 500 students</option>
+        <option selected>500 &ndash; 1,500 students</option>
+        <option>1,500 &ndash; 3,000 students</option>
+        <option>3,000+ / School network</option>
+      </select>
+    </div>
+    <div class="dg-actions">
+      <button type="submit" class="btn btn-teal">Request live demo</button>
+      <a class="btn btn-ghost" href="mailto:hello@yolearn.ai">Email us</a>
+    </div>
+    <p class="dg-note" id="dgNote" role="status" hidden>Your email app should open with the details filled in. If it doesn&rsquo;t, write to <a href="mailto:hello@yolearn.ai">hello@yolearn.ai</a>.</p>
+  </form>
+</dialog>
+
+<dialog class="dg dg-app" id="tryDemoDialog" aria-labelledby="try-title">
+  <div class="td-shell">
+    <header class="td-bar">
+      <div class="td-brand">
+        <svg class="hw-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0C1815"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#00997A"/></svg>
+        <div>
+          <h2 id="try-title" class="td-title">Marker.ai <span>Interactive demo</span></h2>
+        </div>
+        <span class="tag">Sample workspace</span>
+      </div>
+      <div class="td-bar-actions">
+        <button type="button" class="td-reset" id="tdResetBtn">Reset demo</button>
+        <button type="button" class="dg-x td-close" id="tdCloseBtn" aria-label="Close interactive demo">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="td-stepper" id="tdStepper" aria-label="Evaluation workflow steps"></nav>
+
+    <div class="td-body" id="tdBody"></div>
+  </div>
+</dialog>
 
 <script>
-const btns=document.querySelectorAll('.stepper-btn'),
-      panels=document.querySelectorAll('.stepper-panel'),
-      fills=document.querySelectorAll('.stepper-fill'),
-      track=document.getElementById('howTrack'),
-      pFill=document.getElementById('scrollFill'),
-      hint=document.getElementById('scrollHint');
-let cur=-1;
-
-function setStep(n){
-  if(n===cur)return;
-  cur=n;
-  btns.forEach((b,i)=>{b.classList.toggle('active',i===n);b.classList.toggle('done',i<n)});
-  panels.forEach(p=>{p.classList.toggle('active',+p.dataset.panel===n)});
-  fills.forEach((f,i)=>f.classList.toggle('filled',i<n));
-}
-
-const pinned=()=>getComputedStyle(document.querySelector('.how-sticky')).position==='sticky';
-function goStep(n){
-  if(!pinned()){setStep(n);return}
-  const range=track.offsetHeight-window.innerHeight;
-  const top=track.getBoundingClientRect().top+window.scrollY;
-  window.scrollTo({top:top+range*(n/4)+2,behavior:'smooth'});
-}
-
-function onScroll(){
-  if(!pinned()){if(cur<0)setStep(0);return}
-  const rect=track.getBoundingClientRect();
-  const range=track.offsetHeight-window.innerHeight;
-  const p=Math.min(1,Math.max(0,-rect.top/range));
-  pFill.style.width=(p*100)+'%';
-  setStep(Math.min(4,Math.round(p*4)));
-  hint.classList.toggle('hidden',p>0.9);
-}
-window.addEventListener('scroll',onScroll,{passive:true});
-window.addEventListener('resize',onScroll);
-onScroll();
+(function () {
+  var btn = document.getElementById('navToggle');
+  var panel = document.getElementById('mobileNav');
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
 </script>
+<script>
+(function () {
+  if (!document.documentElement.classList.contains('js')) return;
+
+  /* 1. Letter-by-letter scroll reveal (grey to ink), as on the reference's section headings */
+  document.querySelectorAll('[data-reveal]').forEach(function (title) {
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = title.textContent.replace(/\s+/g, ' ').trim();
+    var letters = [];
+    title.querySelectorAll('.line').forEach(function (line) {
+      var words = line.textContent.trim().split(' ');
+      line.textContent = '';
+      line.setAttribute('aria-hidden', 'true');
+      words.forEach(function (w, wi) {
+        var word = document.createElement('span');
+        word.className = 'rw';
+        w.split('').forEach(function (ch) {
+          var l = document.createElement('span');
+          l.className = 'rl';
+          l.textContent = ch;
+          word.appendChild(l);
+          letters.push(l);
+        });
+        line.appendChild(word);
+        if (wi < words.length - 1) line.appendChild(document.createTextNode(' '));
+      });
+    });
+    title.insertBefore(sr, title.firstChild);
+
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = title.getBoundingClientRect(), vh = window.innerHeight;
+      var start = vh * 0.88, end = vh * 0.42;
+      var p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+      var n = letters.length, spread = 0.55;
+      for (var i = 0; i < n; i++) {
+        var k = Math.min(1, Math.max(0, p * (1 + spread) - (i / n) * spread));
+        letters[i].style.setProperty('--k', k.toFixed(3));
+      }
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  });
+
+  /* 2. Entrance: fade + rise once, staggered, when blocks enter view */
+  var items = document.querySelectorAll('.appear');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+
+    /* 3. Widgets loop only while their card is on screen */
+    var lo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('run', e.isIntersecting); });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.cap').forEach(function (el) { lo.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+<script>
+/* How it works: pinned stage, scroll picks the step; tabs jump to a step */
+(function () {
+  var root = document.getElementById('how');
+  if (!root || !document.documentElement.classList.contains('js')) return;
+
+  var track = root.querySelector('.how-track');
+  var stick = root.querySelector('.how-stick');
+  var tabs = [].slice.call(root.querySelectorAll('.how-tab'));
+  var panels = [].slice.call(root.querySelectorAll('.how-panel'));
+  var nav = document.querySelector('.nav');
+  var count = root.querySelector('.how-count b');
+  var n = panels.length;
+  var pinned = window.matchMedia('(min-width: 1001px) and (min-height: 700px)');
+  var cur = -1, ticking = false, io = null;
+
+  function set(i) {
+    if (i === cur) return;
+    cur = i;
+    root.style.setProperty('--step', i);
+    root.setAttribute('data-step', i);
+    count.textContent = i + 1;
+    tabs.forEach(function (t, k) {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    panels.forEach(function (p, k) {
+      p.classList.toggle('is-active', k === i);
+      if (k === i) { p.removeAttribute('inert'); p.tabIndex = 0; } else { p.setAttribute('inert', ''); p.removeAttribute('tabindex'); }
+    });
+  }
+
+  function metrics() {
+    var navH = nav ? nav.offsetHeight : 80;
+    return {
+      top: track.getBoundingClientRect().top + window.scrollY - navH,
+      span: track.offsetHeight - stick.offsetHeight
+    };
+  }
+
+  function update() {
+    ticking = false;
+    if (!pinned.matches) return;
+    var m = metrics();
+    var p = Math.min(0.9999, Math.max(0, (window.scrollY - m.top) / m.span));
+    set(Math.floor(p * n));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  function goTo(i) {
+    var m = metrics();
+    window.scrollTo({ top: m.top + ((i + 0.5) / n) * m.span, behavior: 'instant' });
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { goTo(i); }); });
+  root.querySelector('.how-tabs').addEventListener('keydown', function (e) {
+    var k = tabs.indexOf(document.activeElement), next = -1;
+    if (k < 0) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = Math.min(n - 1, k + 1);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = Math.max(0, k - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = n - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    if (next === k) return;
+    tabs[next].focus();
+    goTo(next);
+  });
+
+  function roles(on) {
+    panels.forEach(function (p, k) {
+      if (on) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[k].id); }
+      else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); }
+    });
+    tabs[0].parentNode.setAttribute('role', on ? 'tablist' : 'presentation');
+  }
+
+  function mode() {
+    if (io) { io.disconnect(); io = null; }
+    cur = -1;
+    roles(pinned.matches);
+    if (pinned.matches) {
+      update();
+    } else {
+      /* small screens: no pin, steps stack and animate in as they arrive */
+      panels.forEach(function (p) { p.removeAttribute('inert'); p.classList.remove('is-active'); });
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-active'); io.unobserve(e.target); } });
+        }, { threshold: 0.2 });
+        panels.forEach(function (p) { io.observe(p); });
+      } else {
+        panels.forEach(function (p) { p.classList.add('is-active'); });
+      }
+    }
+  }
+  if (pinned.addEventListener) pinned.addEventListener('change', mode); else pinned.addListener(mode);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  mode();
+})();
+</script>
+<script>
+/* Testimonials: one quote at a time; buttons, arrow keys and swipe; no autoplay */
+(function () {
+  var root = document.getElementById('testimonials');
+  if (!root || !document.documentElement.classList.contains('js')) return;
+  var slides = [].slice.call(root.querySelectorAll('.tq-slide'));
+  var stage = root.querySelector('.tq-stage');
+  var count = root.querySelector('.tq-count b');
+  var cur = 0, n = slides.length;
+  root.classList.add('tq-on');
+  function paint() {
+    slides.forEach(function (s, i) {
+      var on = i === cur;
+      s.classList.toggle('is-on', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (on) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    count.textContent = cur + 1;
+  }
+  function go(to, dir) {
+    if (to === cur) return;
+    var out = slides[cur], inn = slides[to];
+    out.style.setProperty('--dx', (-dir * 28) + 'px');
+    inn.classList.add('tq-snap');
+    inn.style.setProperty('--dx', (dir * 28) + 'px');
+    void inn.offsetWidth;
+    inn.classList.remove('tq-snap');
+    cur = to; paint();
+  }
+  var step = function (d) { go((cur + d + n) % n, d); };
+  root.querySelector('.tq-prev').addEventListener('click', function () { step(-1); });
+  root.querySelector('.tq-next').addEventListener('click', function () { step(1); });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+  });
+  var x0 = null;
+  stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  stage.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+  });
+  stage.addEventListener('pointercancel', function () { x0 = null; });
+  paint();
+})();
+</script>
+<script>
+/* FAQ: opening one question closes the others */
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.fq-item'));
+  items.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      items.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+})();
+</script>
+<script>
+/* Book a demo: every #demo link opens the dialog; submit prepares an email (nothing is sent from the page) */
+(function () {
+  var dlg = document.getElementById('demoDialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var form = document.getElementById('demoForm');
+  var note = document.getElementById('dgNote');
+  function open() { note.hidden = true; dlg.showModal(); }
+  document.querySelectorAll('a[href="#demo"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+  document.getElementById('dgClose').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(form);
+    var body = 'School: ' + f.get('school') + '\nName & role: ' + f.get('name') + '\nWork email or phone: ' + f.get('contact') + '\nApproximate student count: ' + f.get('students');
+    note.hidden = false;
+    window.location.href = 'mailto:hello@yolearn.ai?subject=' + encodeURIComponent('Live demo request: ' + f.get('school')) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+<script>
+/* Hero: check the sheet one question at a time, once, after the image has loaded */
+(function () {
+  var m = document.getElementById('heroMedia');
+  if (!m || !document.documentElement.classList.contains('js')) return;
+  var img = m.querySelector('.sheet-img'), scan = m.querySelector('.scan');
+  var rows = [].slice.call(m.querySelectorAll('.row'));
+  var q = document.getElementById('tallyQ'), n = document.getElementById('tallyN');
+  var total = rows.length, score = 0, i = 0;
+  function count(to) {
+    var from = +n.textContent, t0 = performance.now();
+    (function tick(t) {
+      var p = Math.min(1, (t - t0) / 500);
+      n.textContent = Math.round(from + (to - from) * p);
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  function step() {
+    if (i >= total) {
+      scan.style.opacity = 0;
+      q.textContent = 'All ' + total + ' checked. Teacher approves.';
+      m.classList.remove('flag');
+      m.classList.add('is-done');
+      return;
+    }
+    var r = rows[i], bad = r.classList.contains('bad');
+    var y = +r.getAttribute('data-y'), h = +r.getAttribute('data-h') + 26;
+    var got = +r.getAttribute('data-m'), max = +r.getAttribute('data-t');
+    q.textContent = 'Checking Ans ' + r.getAttribute('data-q');
+    scan.setAttribute('height', h);
+    scan.style.opacity = 1;
+    scan.style.transform = 'translateY(' + (y - h / 2) + 'px)';
+    setTimeout(function () {
+      r.classList.add('on');
+      score += got; count(score);
+      q.textContent = 'Ans ' + r.getAttribute('data-q') + (got === max ? ': correct' : got ? ': partly right, ' + got + '/' + max : ': wrong, flagged for teacher');
+      m.classList.toggle('flag', got < max);
+      i++;
+      setTimeout(step, 1500);
+    }, 650);
+  }
+  function play() { n.textContent = '0'; q.textContent = 'Ready to check'; m.classList.add('is-playing'); setTimeout(step, 900); }
+  if (img.complete && img.naturalWidth) play();
+  else { img.addEventListener('load', play, { once: true }); img.addEventListener('error', play, { once: true }); }
+})();
+</script>
+<script src="demo.js" defer></script>
 </body>
 </html>
